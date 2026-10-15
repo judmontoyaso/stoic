@@ -24,11 +24,11 @@ import csv
 import json
 import time
 import base64
+import shutil
 import asyncio
 import argparse
 import datetime
 import subprocess
-from concurrent.futures import ThreadPoolExecutor
 
 import requests
 import imageio_ffmpeg
@@ -73,6 +73,12 @@ IMAGE_STYLE = (
     "shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. "
     "Absolutely no text, no letters, no logos, no watermarks."
 )
+
+# Banco de imágenes local. Si hay imágenes aquí (o ya existen las scene_N.jpg del día),
+# no se llama a la API y el costo de imágenes es $0.
+BANK_DIR = os.path.join(HERE, "assets", "banco")
+ALLOW_API_IMAGES = True     # lo apaga --sin-api-imagenes
+BANK_EXTS = (".jpg", ".jpeg", ".png", ".webp")
 
 
 # ----------------------------------------------------------------- modelos
@@ -203,6 +209,68 @@ def generate_image(subject: str, out_path: str) -> float:
     return retry(call)
 
 
+def list_bank() -> list:
+    """Imágenes disponibles en el banco local, orden estable."""
+    if not os.path.isdir(BANK_DIR):
+        return []
+    return sorted(
+        os.path.join(BANK_DIR, f)
+        for f in os.listdir(BANK_DIR)
+        if f.lower().endswith(BANK_EXTS)
+    )
+
+
+def resolve_images(subjects: list, vdir: str) -> tuple:
+    """
+    Resuelve las 4 imágenes de un video por orden de preferencia, sin cobrar
+    cuando ya hay material local:
+
+      1. scene_N.jpg ya presente en la carpeta del día  -> $0 (puestas a mano)
+      2. imagen del banco local (assets/banco)          -> $0
+      3. Gemini Flash Image                             -> ~$0.069 cada una
+
+    Devuelve (rutas, costos_usd).
+    """
+    paths = [os.path.join(vdir, f"scene_{i + 1}.jpg") for i in range(len(subjects))]
+    costs = [0.0] * len(subjects)
+
+    bank = list_bank()
+    used = set()
+
+    for i, subject in enumerate(subjects):
+        # 1. Ya existe una imagen puesta a mano para esta escena.
+        if os.path.exists(paths[i]) and os.path.getsize(paths[i]) > 10_000:
+            print(f"      escena {i + 1}: local scene_{i + 1}.jpg ($0)")
+            continue
+
+        # 2. Banco local: elección determinista por sujeto, sin repetir dentro del video.
+        if bank:
+            start = hash(subject) % len(bank)
+            pick = next(
+                (bank[(start + k) % len(bank)] for k in range(len(bank))
+                 if bank[(start + k) % len(bank)] not in used),
+                None,
+            )
+            if pick:
+                used.add(pick)
+                shutil.copyfile(pick, paths[i])
+                print(f"      escena {i + 1}: banco {os.path.basename(pick)} ($0)")
+                continue
+
+        # 3. API (si está permitida).
+        if not ALLOW_API_IMAGES:
+            raise RuntimeError(
+                f"Falta imagen para la escena {i + 1} y --sin-api-imagenes está activo.\n"
+                f"       Pon scene_{i + 1}.jpg en {vdir}\n"
+                f"       o agrega imágenes a {BANK_DIR}\n"
+                f"       (los prompts están en automation/PROMPTS_IMAGENES.txt)"
+            )
+        print(f"      escena {i + 1}: generando con {IMAGE_MODEL} (~$0.069)...")
+        costs[i] = generate_image(subject, paths[i])
+
+    return paths, costs
+
+
 # ----------------------------------------------------------------- 3. voz
 def tts_elevenlabs(text: str, out_path: str) -> list:
     key = os.getenv("ELEVENLABS_API_KEY")
@@ -251,6 +319,40 @@ async def _edge(text: str, out_path: str) -> list:
             elif ch["type"] == "WordBoundary":
                 s = ch["offset"] / 1e7
                 words.append((ch["text"], s, s + ch["duration"] / 1e7))
+    return words
+
+
+REUSE_VOICE_DIR = None      # lo activa --reusar-voz
+
+
+def words_from_ass(path: str) -> list:
+    """Reconstruye (palabra, inicio, fin) desde un subs.ass karaoke generado por build_ass."""
+    words = []
+    pat = re.compile(r"^Dialogue: 1,([\d:.]+),([\d:.]+),Cap,,0,0,0,,.*?\{\\c&H0000D7FF&\}(.*?)\{\\c&H00FFFFFF&\}")
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            m = pat.match(line)
+            if m:
+                h, mi, s = m.group(1).split(":")
+                start = int(h) * 3600 + int(mi) * 60 + float(s)
+                h, mi, s = m.group(2).split(":")
+                end = int(h) * 3600 + int(mi) * 60 + float(s)
+                words.append((m.group(3), start, end))
+    return words
+
+
+def reuse_voice(day: int, out_path: str):
+    """Copia voice.mp3 + tiempos por palabra de un lote anterior con el mismo guion. None si no hay."""
+    if not REUSE_VOICE_DIR:
+        return None
+    src = os.path.join(REUSE_VOICE_DIR, f"dia_{day:02d}")
+    voice, subs = os.path.join(src, "voice.mp3"), os.path.join(src, "subs.ass")
+    if not (os.path.exists(voice) and os.path.getsize(voice) > 10_000 and os.path.exists(subs)):
+        return None
+    words = words_from_ass(subs)
+    if not words:
+        return None
+    shutil.copyfile(voice, out_path)
     return words
 
 
@@ -421,14 +523,17 @@ def make_video(lesson: dict, batch_dir: str) -> dict:
     with open(os.path.join(vdir, "plan.json"), "w", encoding="utf-8") as f:
         json.dump(plan.model_dump(), f, ensure_ascii=False, indent=2)
 
-    print("   2/4 Generando 4 imágenes (Gemini Flash Image)...")
-    imgs = [os.path.join(vdir, f"scene_{i + 1}.jpg") for i in range(4)]
-    with ThreadPoolExecutor(max_workers=4) as ex:
-        img_costs = list(ex.map(generate_image, [s.image_subject for s in plan.scenes], imgs))
+    print("   2/4 Resolviendo imágenes (local → banco → API)...")
+    imgs, img_costs = resolve_images([s.image_subject for s in plan.scenes], vdir)
 
     print("   3/4 Narrando con timestamps...")
     narration = " ".join(s.narration.strip() for s in plan.scenes) + " " + CTA_NARRATION
-    words, engine = narrate(narration, os.path.join(vdir, "voice.mp3"))
+    words = reuse_voice(day, os.path.join(vdir, "voice.mp3"))
+    if words:
+        engine = "reused"
+        print(f"      voz reutilizada de {REUSE_VOICE_DIR} ({len(words)} palabras, $0)")
+    else:
+        words, engine = narrate(narration, os.path.join(vdir, "voice.mp3"))
     audio_dur = probe_duration(os.path.join(vdir, "voice.mp3"))
     durs = scene_boundaries(plan, words, audio_dur)
     total = sum(durs)
@@ -476,10 +581,26 @@ def parse_days(spec: str) -> list:
 
 
 def main():
+    global ALLOW_API_IMAGES, BANK_DIR, REUSE_VOICE_DIR
     ap = argparse.ArgumentParser(description="StoiCom — generación de videos por lotes")
     ap.add_argument("--days", default="1-10")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--sin-api-imagenes", dest="sin_api", action="store_true",
+                    help="Nunca llamar a Gemini Image: usa scene_N.jpg locales o el banco. Falla si falta alguna.")
+    ap.add_argument("--banco", default=None, help=f"Carpeta del banco de imágenes (def: {BANK_DIR})")
+    ap.add_argument("--reusar-voz", dest="reusar_voz", default=None,
+                    help="Lote anterior con el mismo guion: reutiliza su voice.mp3 + subs.ass en vez de narrar ($0).")
     args = ap.parse_args()
+
+    if args.reusar_voz:
+        REUSE_VOICE_DIR = os.path.abspath(args.reusar_voz)
+    ALLOW_API_IMAGES = not args.sin_api
+    if args.banco:
+        BANK_DIR = os.path.abspath(args.banco)
+    n_bank = len(list_bank())
+    print(f"🖼️  Banco: {n_bank} imágenes en {BANK_DIR}" if n_bank else f"🖼️  Banco vacío ({BANK_DIR})")
+    if args.sin_api:
+        print("💰 Modo $0: generación de imágenes por API desactivada.")
 
     lessons = load_lessons()
     days = parse_days(args.days)

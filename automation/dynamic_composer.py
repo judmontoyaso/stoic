@@ -236,8 +236,11 @@ def assemble_dynamic_video(
     print("   🚀 Renderizando video final dinámico con GPU NVENC...")
     ass_escaped = "dyn_subs.ass"
 
+    # La suma se hace en RGB: en YUV "addition" también suma la crominancia y tiñe todo de magenta.
     filter_complex = (
-        "[0:v][1:v]blend=all_mode=addition:all_opacity=0.45[vbase];"
+        "[0:v]format=gbrp[vbg];"
+        "[1:v]format=gbrp[vpart];"
+        "[vbg][vpart]blend=all_mode=addition:all_opacity=0.45,format=yuv420p[vbase];"
         f"[vbase]subtitles={ass_escaped}[vfinal];"
         "[2:a]volume=1.0[voice];"
         "[3:a]volume=0.22[ambient];"

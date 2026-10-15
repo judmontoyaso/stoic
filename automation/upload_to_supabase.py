@@ -6,6 +6,7 @@ Genera URLs publicas permanentes y un catalogo JSON indexado para n8n.
 import os
 import sys
 import json
+import argparse
 import requests
 from dotenv import load_dotenv
 
@@ -39,17 +40,49 @@ def upload_file(local_path: str, storage_path: str, content_type: str) -> str:
     public_url = f"{SUPABASE_URL}/storage/v1/object/public/{BUCKET}/{storage_path}"
     return public_url
 
+def parse_days(spec: str) -> set:
+    days = set()
+    for part in spec.split(","):
+        if "-" in part:
+            a, b = part.split("-")
+            days.update(range(int(a), int(b) + 1))
+        elif part.strip():
+            days.add(int(part))
+    return days
+
+
 def main():
+    ap = argparse.ArgumentParser(description="Sube videos de StoiCom a Supabase Storage")
+    ap.add_argument("--days", default=None,
+                    help="Solo estos días (ej. 21-30). El resto del catálogo remoto se conserva.")
+    args = ap.parse_args()
+    only_days = parse_days(args.days) if args.days else None
+
     print(f"🚀 Iniciando sincronizacion hacia Supabase Storage: {SUPABASE_URL}")
     print(f"📦 Bucket destino: '{BUCKET}'\n")
 
     catalog = []
-    
+    if only_days:
+        # Partir del catálogo remoto para no perder los días que no se suben ahora.
+        r = requests.get(f"{SUPABASE_URL}/storage/v1/object/public/{BUCKET}/videos/catalog.json", timeout=60)
+        if r.status_code == 200:
+            catalog = [c for c in r.json() if c.get("day") not in only_days]
+            print(f"📚 Catálogo remoto: se conservan {len(catalog)} días fuera de {args.days}.\n")
+
     # 1. Escanear lotes disponibles (prioridad al lote 2 y luego lote 1)
     targets = [
         # (day, dir_path)
     ]
-    
+
+    # Lotes 3 y 4: Días 21 al 40
+    for lote, first in (("lote_21_30", 21), ("lote_31_40", 31)):
+        lote_dir = os.path.join(HERE, "output", lote)
+        if os.path.exists(lote_dir):
+            for d in range(first, first + 10):
+                day_dir = os.path.join(lote_dir, f"dia_{d:02d}")
+                if os.path.exists(day_dir):
+                    targets.append((d, day_dir, "v3_dynamic"))
+
     # Lote 2: Días 11 al 20 (motor dinámico v3)
     lote2_dir = os.path.join(HERE, "output", "lote_11_20")
     if os.path.exists(lote2_dir):
@@ -66,6 +99,8 @@ def main():
             if os.path.exists(day_dir):
                 targets.append((d, day_dir, "v1_baseline"))
 
+    if only_days:
+        targets = [t for t in targets if t[0] in only_days]
     targets.sort(key=lambda x: x[0])
     print(f"📁 Encontrados {len(targets)} días con videos generados para sincronizar.\n")
 
@@ -130,6 +165,7 @@ def main():
         print(f"   ✅ Día {day:02d} OK → {video_url}")
 
     # Subir catálogo general indexado
+    catalog.sort(key=lambda c: c["day"])
     catalog_json = json.dumps(catalog, ensure_ascii=False, indent=2)
     local_cat = os.path.join(HERE, "output", "videos_catalog.json")
     with open(local_cat, "w", encoding="utf-8") as f:
