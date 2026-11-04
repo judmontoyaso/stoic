@@ -55,10 +55,42 @@ def _run(cmd, cwd=None):
     if r.returncode != 0:
         raise RuntimeError(f"FFmpeg error: {r.stderr[-600:]}")
 
+def render_video_scene(clip_path: str, duration: float, out_path: str, is_first: bool = False):
+    """Escena a partir de un clip de video (p. ej. Veo): lo ajusta a 1080x1920, lo recorta a la duración y quita su audio."""
+    n = max(2, int(round(duration * FPS)))
+    flash_in = "" if is_first else "fade=t=in:st=0:d=0.12:color=white@0.25,"
+    fade_out = f"fade=t=out:st={max(0.0, n/FPS - 0.12):.3f}:d=0.12,"
+    # Si la escena dura más que el clip, se estira en cámara lenta (hasta 1.6x) en vez de repetirse con un salto.
+    r = subprocess.run([FFMPEG, "-i", clip_path], capture_output=True, text=True, encoding="utf-8", errors="ignore")
+    m = re.search(r"Duration: (\d+):(\d+):(\d+\.\d+)", r.stderr)
+    clip_dur = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3)) if m else duration
+    slow = min(1.6, duration / clip_dur) if clip_dur and duration > clip_dur else 1.0
+    vf = (
+        f"setpts={slow:.4f}*PTS,"
+        "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
+        f"fps={FPS},{flash_in}{fade_out}format=yuv420p"
+    )
+    _run([
+        FFMPEG, "-y",
+        "-stream_loop", "-1",  # si la escena dura más que el clip, lo repite
+        "-i", clip_path,
+        "-vf", vf,
+        "-frames:v", str(n),
+        "-an",
+        "-c:v", VCODEC,
+        "-b:v", "10M",
+        "-r", str(FPS),
+        out_path
+    ])
+
+
 def render_dynamic_scene(img_path: str, duration: float, idx: int, out_path: str, is_first: bool = False):
     """
     Renderiza un clip con movimiento de cámara rápido y efecto de luz viva (parpadeo de antorcha romana).
+    Si recibe un video en vez de una imagen, lo usa tal cual (ver render_video_scene).
     """
+    if img_path.lower().endswith((".mp4", ".mov", ".webm")):
+        return render_video_scene(img_path, duration, out_path, is_first)
     n = max(2, int(round(duration * FPS)))
     z, x, y = (p.format(n=n) for p in DYNAMIC_MOTIONS[idx % len(DYNAMIC_MOTIONS)])
     
@@ -236,8 +268,11 @@ def assemble_dynamic_video(
     print("   🚀 Renderizando video final dinámico con GPU NVENC...")
     ass_escaped = "dyn_subs.ass"
 
+    # La suma se hace en RGB: en YUV "addition" también suma la crominancia y tiñe todo de magenta.
     filter_complex = (
-        "[0:v][1:v]blend=all_mode=addition:all_opacity=0.45[vbase];"
+        "[0:v]format=gbrp[vbg];"
+        "[1:v]format=gbrp[vpart];"
+        "[vbg][vpart]blend=all_mode=addition:all_opacity=0.45,format=yuv420p[vbase];"
         f"[vbase]subtitles={ass_escaped}[vfinal];"
         "[2:a]volume=1.0[voice];"
         "[3:a]volume=0.22[ambient];"

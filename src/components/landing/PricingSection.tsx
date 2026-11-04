@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { Check, ShieldCheck, Sparkles, CreditCard, Globe, CalendarClock } from 'lucide-react'
-import { PROGRAM_PRICE, copLabel, usdLabel } from '@/lib/pricing'
+import { PROGRAM_PRICE, copLabel, usdLabel, copOriginalLabel, usdOriginalLabel } from '@/lib/pricing'
 import { ttqIdentify, ttqTrack } from '@/lib/tiktok-pixel'
 
 interface PricingSectionProps {
@@ -191,15 +191,15 @@ export default function PricingSection({ onSelectFreeTrial }: PricingSectionProp
 
         {/* Card 2: Pase de Acceso Completo (Pago Único) */}
         <div className="relative rounded-xl border-2 border-[#c9a84c]/60 bg-[#111118] p-7 flex flex-col justify-between shadow-[0_10px_40px_-15px_rgba(201,168,76,0.25)]">
-          <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-full bg-[#c9a84c] text-[#0a0a0f] text-[10px] font-black uppercase tracking-widest">
-            Un año · Pago único
+          <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-full bg-[#c9a84c] text-[#0a0a0f] text-[10px] font-black uppercase tracking-widest whitespace-nowrap">
+            Lanzamiento Android · Miembros Fundadores
           </div>
 
           <div className="space-y-4 pt-2">
             <div className="space-y-1">
               <h3 className="text-lg font-bold text-slate-100 flex items-center justify-between">
                 <span>Matrícula Anual</span>
-                <span className="text-[10px] px-2 py-0.5 rounded bg-[#c9a84c]/20 text-[#c9a84c]">
+                <span className="text-[10px] px-2 py-0.5 rounded bg-[#c9a84c]/20 text-[#c9a84c] font-semibold">
                   Sin suscripción
                 </span>
               </h3>
@@ -209,14 +209,32 @@ export default function PricingSection({ onSelectFreeTrial }: PricingSectionProp
                   : 'Lemon Squeezy (Tarjeta Internacional / PayPal)'}
               </p>
             </div>
-            <div className="flex items-baseline gap-1.5">
-              <span className="text-3xl font-extrabold text-[#c9a84c]">
-                {currency === 'COP' ? copLabel : usdLabel}
-              </span>
-              <span className="text-sm text-slate-300">
-                {currency === 'COP' ? 'COP / un año' : 'USD / un año'}
-              </span>
+
+            {/* Anclaje de Descuento y Precio Final */}
+            <div className="space-y-1 pt-1">
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 tracking-wide">
+                  {currency === 'COP' ? '40% DTO. LANZAMIENTO' : '38% DTO. LANZAMIENTO'}
+                </span>
+                <span className="text-sm text-slate-400 line-through decoration-slate-500 font-medium">
+                  {currency === 'COP' ? `${copOriginalLabel} COP` : `${usdOriginalLabel} USD`}
+                </span>
+              </div>
+              <div className="flex items-baseline gap-1.5">
+                <span className="text-3xl font-extrabold text-[#c9a84c]">
+                  {currency === 'COP' ? copLabel : usdLabel}
+                </span>
+                <span className="text-sm text-slate-300">
+                  {currency === 'COP' ? 'COP / un año' : 'USD / un año'}
+                </span>
+              </div>
+              <p className="text-[11px] text-slate-400">
+                {currency === 'COP'
+                  ? 'Ahorras $60.000 COP · Solo ~$243 COP al día'
+                  : 'Ahorras $15 USD · Solo ~$0.07 USD al día'}
+              </p>
             </div>
+
             <ul className="space-y-2.5 pt-2 text-sm text-slate-300">
               <li className="flex items-center gap-2.5">
                 <Check className="w-4 h-4 text-[#c9a84c] shrink-0" />
@@ -236,13 +254,13 @@ export default function PricingSection({ onSelectFreeTrial }: PricingSectionProp
               </li>
               <li className="flex items-center gap-2.5">
                 <Check className="w-4 h-4 text-[#c9a84c] shrink-0" />
-                App instalable en iOS, Android y PC
+                App instalable en Android, iOS y PC
               </li>
               <li className="flex items-start gap-2.5">
                 <Check className="w-4 h-4 text-[#c9a84c] shrink-0 mt-0.5" />
                 <span>
-                  <strong className="text-[#c9a84c]">Renuevas siempre a este precio.</strong> Para
-                  quien entre después, sube.
+                  <strong className="text-[#c9a84c]">Tarifa congelada de por vida.</strong> Renuevas
+                  siempre a este precio. Para quien entre después, sube.
                 </span>
               </li>
             </ul>

@@ -3,6 +3,16 @@ import type { NextRequest } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 import { readAccess, canUseProgram } from '@/lib/access'
 
+// Detecta si la petición proviene de la app móvil Android / Capacitor
+function isMobileRequest(request: NextRequest): boolean {
+  const ua = request.headers.get('user-agent') || ''
+  return (
+    ua.includes('StoiComApp') ||
+    ua.includes('Capacitor') ||
+    request.headers.get('x-requested-with') === 'app.stoicom.android'
+  )
+}
+
 // Rutas que no requieren sesión
 function isPublicPath(pathname: string): boolean {
   return (
@@ -18,7 +28,7 @@ function isPublicPath(pathname: string): boolean {
     pathname.startsWith('/api/leads/') ||        // captación pública (landing)
     pathname === '/api/becas' ||                 // aplicaciones a becas (público)
     pathname.startsWith('/api/checkout/') ||     // crea la preferencia de pago (valida sesión dentro)
-    pathname.startsWith('/api/webhooks/') ||     // firmas propias (Lemon Squeezy)
+    pathname.startsWith('/api/webhooks/') ||     // firmas propias (Lemon Squeezy, RevenueCat)
     pathname.startsWith('/icons/') ||
     pathname === '/login' ||
     pathname === '/landing' ||
@@ -48,11 +58,16 @@ export async function proxy(request: NextRequest) {
     request: { headers: requestHeaders },
   })
 
-  if (isPublicPath(pathname)) {
+  const isMobile = isMobileRequest(request)
+
+  // En la app móvil no existe la landing web: si entra a /landing se redirige según sesión
+  if (isMobile && pathname === '/landing') {
+    // Saltamos el atajo de isPublicPath para forzar el flujo login/today
+  } else if (isPublicPath(pathname)) {
     return response
   }
 
-  // Sesión Supabase (Google OAuth). getUser() valida el token y
+  // Sesión Supabase (Google OAuth / OTP). getUser() valida el token y
   // refresca las cookies si es necesario.
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -84,18 +99,17 @@ export async function proxy(request: NextRequest) {
     if (!canUseProgram(readAccess(user.app_metadata))) {
       return NextResponse.redirect(new URL('/renovar', request.url))
     }
+    // Si ya está autenticado y visita la raíz o la landing (en móvil), enviarlo al día activo
+    if (pathname === '/' || (isMobile && pathname === '/landing')) {
+      return NextResponse.redirect(new URL('/today', request.url))
+    }
     return response
   }
 
-  // Visitante sin sesión: la raíz lleva a la landing; el resto pide login.
-  //
-  // OJO — esto tiene que ser REDIRECT, no rewrite. Con rewrite la URL se
-  // queda en `/`, y el layout decide si pinta el sidebar leyendo la
-  // cabecera x-pathname, que también se queda en `/`: resultado, la
-  // landing pública salía con el sidebar de la app encima. Si algún día
-  // se quiere el rewrite por SEO, hay que reescribir ADEMÁS la cabecera
-  // x-pathname a '/landing' y comprobar layout.tsx.
-  const destination = pathname === '/' ? '/landing' : '/login'
+  // Visitante sin sesión:
+  // - En la app móvil Android: va DIRECTO a /login (no tiene sentido mostrar una landing de ventas web dentro de la app instalada)
+  // - En Web de escritorio: la raíz lleva a /landing y el resto a /login
+  const destination = isMobile || pathname !== '/' ? '/login' : '/landing'
   return NextResponse.redirect(new URL(destination, request.url))
 }
 

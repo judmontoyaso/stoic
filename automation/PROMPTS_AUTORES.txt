@@ -1,0 +1,105 @@
+# Prompts de imagen — serie Autores que inspiran StoiCom
+
+## seneca
+scene_1.jpg
+Vertical 9:16 cinematic photograph. Weathered white marble bust of the Roman philosopher Seneca, austere and composed, golden side light. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+scene_2.jpg
+Vertical 9:16 cinematic photograph. Ancient oil lamp burning on a dark stone desk beside an open scroll at night. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+scene_3.jpg
+Vertical 9:16 cinematic photograph. Bronze scales of justice perfectly balanced in a beam of golden light, pitch black background. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+scene_4.jpg
+Vertical 9:16 cinematic photograph. Marble hand writing on a wax tablet by candlelight, chiaroscuro. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+## marco_aurelio
+scene_1.jpg
+Vertical 9:16 cinematic photograph. Imposing white marble bust of the emperor Marcus Aurelius with curly beard, golden key light, pitch black background. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+scene_2.jpg
+Vertical 9:16 cinematic photograph. Ancient stone road blocked by a large boulder, golden light falling on the obstacle. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+scene_3.jpg
+Vertical 9:16 cinematic photograph. Narrow stone passage in darkness opening into warm golden light at the end. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+scene_4.jpg
+Vertical 9:16 cinematic photograph. Marble hand resting on an ancient leather-bound notebook beside a candle, chiaroscuro. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+## epicteto
+scene_1.jpg
+Vertical 9:16 cinematic photograph. Broken ancient iron shackles resting on a stone floor in a beam of golden light. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+scene_2.jpg
+Vertical 9:16 cinematic photograph. Two marble hands, one open and one closed, under a single golden key light, pitch black background. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+scene_3.jpg
+Vertical 9:16 cinematic photograph. Ancient wax tablet divided into two columns of carved marks, warm amber light. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+scene_4.jpg
+Vertical 9:16 cinematic photograph. Serene white marble bust of the philosopher Epictetus in calm stillness, golden rim light. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+## chris_voss
+scene_1.jpg
+Vertical 9:16 cinematic photograph. Old black rotary telephone on a dark wooden table under a single harsh golden lamp, tense atmosphere, no people. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+scene_2.jpg
+Vertical 9:16 cinematic photograph. Two empty chairs facing each other across a small table in a dark room, warm golden light between them. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+scene_3.jpg
+Vertical 9:16 cinematic photograph. Ancient bronze mirror reflecting a candle flame on a dark stone table. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+scene_4.jpg
+Vertical 9:16 cinematic photograph. Wooden conference table with a single burning candle in a dark room, golden dust in the air. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+## carmine_gallo
+scene_1.jpg
+Vertical 9:16 cinematic photograph. Empty ancient stone amphitheater stage under a single golden spotlight, pitch black background. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+scene_2.jpg
+Vertical 9:16 cinematic photograph. Ancient hourglass with golden sand on a stone pedestal, dark background. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+scene_3.jpg
+Vertical 9:16 cinematic photograph. Three marble columns standing in a row under warm golden light, black background. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+scene_4.jpg
+Vertical 9:16 cinematic photograph. Marble sculptor's chisel resting beside three carved stone tablets, chiaroscuro. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+## julian_treasure
+scene_1.jpg
+Vertical 9:16 cinematic photograph. Ancient bronze lyre with vibrating strings in dramatic chiaroscuro. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+scene_2.jpg
+Vertical 9:16 cinematic photograph. Seven ancient bronze oil lamps in a row, most of them extinguished, one still burning, dark background. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+scene_3.jpg
+Vertical 9:16 cinematic photograph. Close-up of a single candle flame steady in complete darkness, golden dust. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+scene_4.jpg
+Vertical 9:16 cinematic photograph. Ancient marble ear sculpture lit by a warm golden beam, pitch black background. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+## brene_brown
+scene_1.jpg
+Vertical 9:16 cinematic photograph. Ancient open book on a dark stone table lit by a single warm candle. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+scene_2.jpg
+Vertical 9:16 cinematic photograph. Clear glass vessel of water catching a sharp beam of golden light, black background. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+scene_3.jpg
+Vertical 9:16 cinematic photograph. Thick fog drifting over an ancient stone path at night, faint golden light behind it. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+scene_4.jpg
+Vertical 9:16 cinematic photograph. Marble hand extended openly in a gentle firm gesture, chiaroscuro. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+## charles_duhigg
+scene_1.jpg
+Vertical 9:16 cinematic photograph. Ancient bronze mechanism with interlocking gears in warm amber light, dark background. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+scene_2.jpg
+Vertical 9:16 cinematic photograph. Circular ancient stone carving with three symbols around it, lit by golden light. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+scene_3.jpg
+Vertical 9:16 cinematic photograph. Marble face with lips slightly parted about to speak, tense chiaroscuro. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
+
+scene_4.jpg
+Vertical 9:16 cinematic photograph. Calm marble statue mid-breath in complete stillness, golden rim light. Rembrandt chiaroscuro lighting, a single warm golden key light, pitch-black background, fine marble and stone textures, faint dust floating in the light, shallow depth of field, ultra photorealistic, subtle film grain. Palette: bone white, deep black, amber gold. Absolutely no text, no letters, no logos, no watermarks.
