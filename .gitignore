@@ -51,9 +51,15 @@ automation/.env
 automation/output/
 automation/.browser_profile/
 automation/*.png
+automation/*.json
+automation/assets/fotogramas/
 __pycache__/
 *.pyc
 
 # ephemeral teamwork coordinator artifacts
 .agents/teamwork/
 
+
+# android signing
+*.keystore
+*.jks

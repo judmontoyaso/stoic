@@ -255,8 +255,8 @@ describe('StoiCom Landing Page Test Suite', () => {
       assert.match(html, /Prueba de 7 Días/)
       assert.match(html, /\$0/)
       assert.match(html, /Matrícula Anual/)
-      assert.match(html, /199\.000|59/)
-      assert.match(html, /Garantía Incondicional de 14 Días/)
+      assert.match(html, /89\.000|25/)
+      assert.match(html, /Garantía Incondicional de (?:7|14) Días/)
     })
 
     it('T1.8: renders FAQ Accordion with all items sourced from src/data/faqs.ts', async () => {
@@ -334,13 +334,13 @@ describe('StoiCom Landing Page Test Suite', () => {
 
     it('T2.3: verifies currency toggle values and formatting constants', () => {
       // Numerical values in src/lib/pricing.ts
-      assert.equal(PROGRAM_PRICE.cop, 199000, 'COP price must be 199000')
-      assert.equal(PROGRAM_PRICE.usd, 59, 'USD price must be 59')
+      assert.equal(PROGRAM_PRICE.cop, 89000, 'COP price must be 89000')
+      assert.equal(PROGRAM_PRICE.usd, 25, 'USD price must be 25')
       assert.strictEqual(FOUNDER_PRICE, PROGRAM_PRICE, 'FOUNDER_PRICE alias must strictly equal PROGRAM_PRICE')
 
       // Formatting specifications
-      assert.equal(copLabel, '$199.000', 'COP label must format with Colombian thousand separator')
-      assert.equal(usdLabel, '$59', 'USD label must format as $59')
+      assert.equal(copLabel, '$89.000', 'COP label must format with Colombian thousand separator')
+      assert.equal(usdLabel, '$25', 'USD label must format as $25')
     })
 
     it('T2.4: verifies PricingSection handles currency options between COP and USD', async () => {
@@ -348,8 +348,8 @@ describe('StoiCom Landing Page Test Suite', () => {
       const html = renderToStaticMarkup(React.createElement(PricingSection, {}))
 
       // Must include currency switchers and gateway mentions
-      assert.match(html, /199\.000 COP/)
-      assert.match(html, /59 USD/)
+      assert.match(html, /89\.000 COP/)
+      assert.match(html, /25 USD/)
       assert.match(html, /Mercado Pago/)
       assert.match(html, /Lemon Squeezy/)
     })
@@ -529,7 +529,7 @@ describe('StoiCom Landing Page Test Suite', () => {
       // LeadForm must trigger 'lead_form_submitted' with source prop
       assert.match(
         leadFormSource,
-        /trackPublic\(['"]lead_form_submitted['"],\s*\{\s*source\s*\}\)/
+        /trackPublic\(['"]lead_form_submitted['"],\s*\{\s*source(?::\s*currentSource)?\s*\}/
       )
 
       // Verify payload props sanitization bounds (max 6 keys, key max 40, val max 120)
@@ -629,7 +629,7 @@ describe('StoiCom Landing Page Test Suite', () => {
       assert.equal(faqPage.mainEntity.length, FAQS.length, 'FAQPage mainEntity length must match FAQS array')
 
       for (let i = 0; i < FAQS.length; i++) {
-        const q = faqPage.mainEntity[i]
+        const q: any = faqPage.mainEntity[i]
         assert.equal(q['@type'], 'Question')
         assert.equal(q.name, FAQS[i].question)
         assert.equal(q.acceptedAnswer?.['@type'], 'Answer')

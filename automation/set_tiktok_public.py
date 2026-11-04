@@ -25,9 +25,9 @@ with sync_playwright() as p:
     page = context.new_page()
     page.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
 
-    manage_url = "https://www.tiktok.com/creator-center/content"
-    page.goto(manage_url, wait_until="domcontentloaded", timeout=25000)
-    time.sleep(5)
+    manage_url = "https://www.tiktok.com/tiktokstudio/content"
+    page.goto(manage_url, wait_until="commit", timeout=30000)
+    time.sleep(6)
 
     # Click en el selector de privacidad
     privacy_dropdown = page.locator("text='Only me', text='Solo yo'").first

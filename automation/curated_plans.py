@@ -380,5 +380,67 @@ CURATED_PLANS = {
         social_caption="En un correo difícil, nombra primero lo que el lector teme. El resto lo leerá distinto. #comunicacionescrita #negociacion #chrisvoss #liderazgo #trabajo",
         reddit_title="Etiquetar la objeción del lector en el primer párrafo de un correo difícil",
         reddit_body="El etiquetado emocional también funciona por escrito. En un correo que trae una mala noticia o un cambio incómodo, abrir con la preocupación probable del lector ('sé que esto puede parecer un cambio de alcance a última hora') antes de la propuesta reduce la lectura defensiva. Después va la propuesta, breve y clara. Un control útil antes de enviar: ¿el primer párrafo desarma o dispara? ¿Cómo suelen abrir ustedes los correos que saben que van a caer mal?"
-    )
+    ),
+    # Días 41+: versión cine. image_subject describe una toma con personajes vivos (prompt de video para Gemini/Flow);
+    # el reparto se repite igual en las cuatro escenas de cada día para que los clips sean coherentes.
+    41: VideoPlan(
+        hook_text="ESPEJO, ETIQUETA, PREGUNTA. EN ESE ORDEN",
+        scenes=[
+            Scene(narration="Tres herramientas, una sola conversación. Espejo, etiqueta y pregunta abierta.", image_subject="At dusk in an ancient Roman market, an older stoic mentor with a short grey beard and a simple cream wool toga listens to a worried middle-aged Roman merchant in a brown tunic who talks anxiously about money beside his stall of amphorae, oil lamps glowing"),
+            Scene(narration="Primero repites su palabra clave: ¿el presupuesto? Luego nombras lo que se siente en el aire: parece que hay presión desde arriba.", image_subject="Close-up of the older stoic mentor with a short grey beard and cream wool toga speaking a few calm words, then the worried Roman merchant in a brown tunic lowers his shoulders and exhales with relief, oil lamp light"),
+            Scene(narration="Y cierras con una pregunta que lo pone a pensar contigo: ¿cómo podríamos presentarlo para que pase?", image_subject="The Roman merchant in a brown tunic looks up thoughtfully, then picks up a wax tablet and starts sketching an idea while the older mentor in a cream toga watches quietly, warm lamp light at dusk"),
+            Scene(narration="El espejo abre, la etiqueta valida y la pregunta dirige. Anota qué obtuviste. Día cuarenta y uno de noventa.", image_subject="Wide shot: the older stoic mentor in a cream toga and the Roman merchant in a brown tunic lean together over a wax tablet on the market stall, nodding, golden lamp light, slow pull-back into the dark evening market"),
+        ],
+        social_caption="Espejo para abrir, etiqueta para validar, pregunta abierta para dirigir. En ese orden y en la misma conversación. #negociacion #chrisvoss #empatia #comunicacion #estoicismo",
+        reddit_title="Encadenar espejo, etiqueta emocional y pregunta abierta en una misma conversación",
+        reddit_body="Por separado, cada técnica de empatía táctica ayuda; en secuencia se potencian. Primero se repite la palabra clave del otro para que amplíe, luego se nombra la emoción que se percibe ('parece que hay presión desde arriba') y al final se lanza una pregunta abierta que lo invita a resolver ('¿cómo podríamos presentarlo para que pase?'). La idea es que el espejo abre, la etiqueta valida y la pregunta dirige. ¿Alguien ha probado encadenarlas o suelen usar una sola?"
+    ),
+    42: VideoPlan(
+        hook_text="¿SONASTE A CUIDADO O A TÉCNICA?",
+        scenes=[
+            Scene(narration="La misma frase, en dos bocas distintas, suena a cuidado o suena a manipulación.", image_subject="In a candlelit Roman courtyard, a young Roman man in a dark blue tunic speaks to a Roman woman in an ochre stola with a forced, too-wide smile; she slowly crosses her arms and steps back, unconvinced"),
+            Scene(narration="Revisa tu semana. ¿Dijiste yo veo que estás molesto, en vez de parece que estás molesto?", image_subject="At night, the same young Roman man in a dark blue tunic sits alone at a wooden desk by a single oil lamp, rereading notes scratched on a wax tablet, frowning in honest self-examination"),
+            Scene(narration="¿Respetaste el silencio después de la etiqueta, o lo rellenaste por nervios?", image_subject="Close-up of the young Roman man's hand holding a bronze stylus, pausing over the wax tablet, then calmly crossing out a line, oil lamp flame flickering"),
+            Scene(narration="La bitácora es tu afinador. Sin ella, la técnica suena a técnica. Día cuarenta y dos de noventa.", image_subject="At dawn, the young Roman man in a dark blue tunic closes the wax tablet and steps out onto a stone terrace overlooking an ancient city as golden morning light falls across his calm face"),
+        ],
+        social_caption="La misma etiqueta suena a cuidado o a manipulación según cómo la digas. Revisa tu semana antes de seguir. #inteligenciaemocional #habitos #comunicacion #autoconocimiento #estoicismo",
+        reddit_title="Por qué una misma frase empática puede sonar a manipulación",
+        reddit_body="Las técnicas de etiquetado emocional dependen mucho del tono y del momento. Un error frecuente es meter el 'yo' ('yo veo que estás molesto') en lugar de una formulación más neutral ('parece que estás molesto'), o rellenar el silencio que debería venir después. Revisar al final de la semana qué etiquetas funcionaron y cuáles sonaron forzadas ayuda a calibrar. ¿Les ha pasado que alguien use una técnica de comunicación con ustedes y se note demasiado?"
+    ),
+    43: VideoPlan(
+        hook_text="TRES PREGUNTAS QUE DEBES TENER MEMORIZADAS",
+        scenes=[
+            Scene(narration="Bajo presión no usas lo que entiendes. Usas lo que tienes automatizado.", image_subject="Inside a dim Roman council chamber lit by braziers, several men in togas argue heatedly around a long table while an older stoic mentor with a short grey beard and a cream wool toga sits completely calm, watching"),
+            Scene(narration="Memoriza tres. ¿Cómo podríamos resolver esto juntos? ¿Qué es lo más importante para ti? ¿Qué nos impide avanzar?", image_subject="The older stoic mentor in a cream toga turns to an angry Roman senator in a toga with a purple stripe and speaks calmly with open palms; the chamber quiets, brazier light"),
+            Scene(narration="Y cambia cada ¿estás de acuerdo? por una de ellas. La calibrada no pide permiso: pide pensamiento.", image_subject="Close-up of the Roman senator with a purple-striped toga pausing, looking down in thought, his anger fading into reflection, warm brazier light on his face"),
+            Scene(narration="Quien piensa contigo, construye contigo. Día cuarenta y tres de noventa.", image_subject="The older stoic mentor in a cream toga and the senator in a purple-striped toga stand side by side over a large map spread on the council table, both pointing at it together, golden light, slow push-in"),
+        ],
+        social_caption="¿Cómo podríamos resolver esto juntos? ¿Qué es lo más importante para ti? ¿Qué nos impide avanzar? Memorízalas. #negociacion #chrisvoss #liderazgo #comunicacion #preguntas",
+        reddit_title="Un banco de tres preguntas abiertas para conversaciones bajo presión",
+        reddit_body="Chris Voss insiste en memorizar preguntas calibradas porque bajo presión uno no usa lo que entiende, usa lo que tiene automatizado. Un banco mínimo: '¿cómo podríamos resolver esto juntos?', '¿qué es lo más importante de esto para ti?' y '¿qué nos está impidiendo avanzar?'. La propuesta es reemplazar las preguntas de confirmación tipo '¿estás de acuerdo?' por alguna de estas, que invitan a pensar en lugar de aceptar. ¿Tienen alguna pregunta que usen siempre cuando una conversación se traba?"
+    ),
+    44: VideoPlan(
+        hook_text="EL PORQUÉ ACUSA AUNQUE NO QUIERAS",
+        scenes=[
+            Scene(narration="¿Por qué hiciste eso? Aunque no quieras, suena a acusación.", image_subject="In a Roman sculptor's workshop at night, a stern master craftsman with a dark beard and a leather apron questions a young apprentice standing beside a cracked marble block; the apprentice stiffens and folds his arms defensively, lamp light"),
+            Scene(narration="Cámbialo por: ¿qué te llevó a hacerlo? El qué y el cómo invitan a explicar sin defenderse.", image_subject="The master craftsman with a dark beard and leather apron softens, sits down on a wooden stool beside the cracked marble block, and the young apprentice relaxes and begins to explain with his hands, warm lamp light"),
+            Scene(narration="Y en tu conversación más tensa, baja la voz. Lenta, grave, que caiga al final de cada frase.", image_subject="Close-up of the master craftsman with a dark beard speaking slowly and calmly in the dim workshop, a steady oil lamp flame beside him, golden dust in the air"),
+            Scene(narration="La calma es contagiosa: regula al otro antes que cualquier argumento. Día cuarenta y cuatro de noventa.", image_subject="The master craftsman and the young apprentice work side by side on the marble block, the apprentice nodding calmly, chisel in hand, warm golden lamp light, slow pull-back across the dark workshop"),
+        ],
+        social_caption="¿Por qué hiciste eso? suena a juicio. ¿Qué te llevó a hacerlo? invita a explicar. Y baja la voz. #comunicacion #liderazgo #chrisvoss #inteligenciaemocional #estoicismo",
+        reddit_title="Cambiar el '¿por qué?' por '¿qué te llevó a...?' en conversaciones tensas",
+        reddit_body="Preguntar '¿por qué hiciste X?' suele sonar a reproche aunque la intención sea entender. Reformularlo como '¿qué te llevó a X?' o '¿cómo llegaste a eso?' tiende a producir explicaciones en lugar de defensas. Chris Voss suma un segundo ajuste: en la conversación más tensa, usar una voz lenta, grave y descendente al final de las frases, porque la calma se contagia antes que cualquier argumento. ¿Notan diferencia cuando alguien les pregunta 'por qué' frente a 'qué te llevó'?"
+    ),
+    45: VideoPlan(
+        hook_text="DEJA DE PERSEGUIR EL SÍ",
+        scenes=[
+            Scene(narration="Perseguir el sí pone al otro a la defensiva.", image_subject="In a candlelit Roman villa hall, an eager young Roman trader in a green tunic pushes a scroll toward a seated wealthy patrician in a white toga, who leans back away from him, unimpressed"),
+            Scene(narration="Pregunta para que te digan que no: ¿sería descabellado considerar esta alternativa?", image_subject="The young Roman trader in a green tunic steps back, lowers the scroll, and asks a calm question; the seated patrician in a white toga uncrosses his arms and leans slightly forward, candlelight"),
+            Scene(narration="Decir no, no es descabellado, lo deja en control. Y a ti te da el avance.", image_subject="Close-up of the patrician in a white toga taking the scroll from the trader's hand, unrolling it and reading with growing interest, warm candlelight on his face"),
+            Scene(narration="¿Alguien te dejó en visto? Escríbele: ¿has descartado este tema? Nadie quiere que su silencio sea un portazo. Día cuarenta y cinco de noventa.", image_subject="A Roman messenger hands a sealed letter with a wax seal to the patrician in a white toga at night; he breaks the seal immediately and starts reading, golden lamp light, slow push-in"),
+        ],
+        social_caption="Perseguir el sí genera defensas. ¿Sería descabellado considerar esto? deja al otro en control y te da el avance. #negociacion #chrisvoss #ventas #comunicacion #persuasion",
+        reddit_title="Preguntas orientadas al 'no' en lugar de buscar el 'sí'",
+        reddit_body="Una idea de Chris Voss es que perseguir el 'sí' pone a la otra persona a la defensiva, mientras que una pregunta que se responde con 'no' le deja sensación de control. Ejemplo: '¿sería descabellado considerar esta alternativa?'. Lo mismo para reactivar una conversación que quedó en visto: '¿has descartado seguir con este tema?' suele recibir respuesta rápida porque nadie quiere que su silencio se lea como un rechazo definitivo. ¿Lo han probado en ventas o en correos sin respuesta?"
+    ),
 }

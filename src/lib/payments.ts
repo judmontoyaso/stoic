@@ -10,7 +10,7 @@ import { PROGRAM_PRICE } from '@/lib/pricing'
 import { sendTikTokServerEvent } from '@/lib/tiktok-events-api'
 
 export interface PaymentRecord {
-  provider: 'mercadopago' | 'lemonsqueezy'
+  provider: 'mercadopago' | 'lemonsqueezy' | 'googleplay'
   providerPaymentId: string
   userId: string | null
   email: string | null

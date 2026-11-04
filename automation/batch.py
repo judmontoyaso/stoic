@@ -238,6 +238,12 @@ def resolve_images(subjects: list, vdir: str) -> tuple:
     used = set()
 
     for i, subject in enumerate(subjects):
+        # 0. Hay un clip de video para esta escena (p. ej. Veo): tiene prioridad sobre la imagen.
+        clip = os.path.join(vdir, f"clip_{i + 1}.mp4")
+        if os.path.exists(clip) and os.path.getsize(clip) > 100_000:
+            paths[i] = clip
+            print(f"      escena {i + 1}: clip de video clip_{i + 1}.mp4 ($0)")
+            continue
         # 1. Ya existe una imagen puesta a mano para esta escena.
         if os.path.exists(paths[i]) and os.path.getsize(paths[i]) > 10_000:
             print(f"      escena {i + 1}: local scene_{i + 1}.jpg ($0)")
