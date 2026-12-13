@@ -49,6 +49,15 @@ function isPublicPath(pathname: string): boolean {
   )
 }
 
+// NextResponse.redirect crea una respuesta nueva. Sin copiarle las cookies
+// que getUser() acaba de renovar, el navegador se queda con un refresh token
+// ya usado. En Android pasa en cada arranque, porque la app entra por `/`.
+function redirectWithCookies(path: string, request: NextRequest, from: NextResponse) {
+  const redirect = NextResponse.redirect(new URL(path, request.url))
+  from.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie))
+  return redirect
+}
+
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
   const requestHeaders = new Headers(request.headers)
@@ -90,18 +99,18 @@ export async function proxy(request: NextRequest) {
   if (user) {
     // Logueado con Google pero sin aprobar: debe presentar el código una vez
     if (user.app_metadata?.stoicom_approved !== true) {
-      return NextResponse.redirect(new URL('/auth/verify', request.url))
+      return redirectWithCookies('/auth/verify', request, response)
     }
     // Aprobado pero con la vigencia vencida: el programa deja de abrirse.
     // Durante los 30 días de gracia /renovar todavía le deja descargar su
     // diario; pasada la gracia el contenido ya no existe, pero puede
     // volver a comprar desde la misma página.
     if (!canUseProgram(readAccess(user.app_metadata))) {
-      return NextResponse.redirect(new URL('/renovar', request.url))
+      return redirectWithCookies('/renovar', request, response)
     }
     // Si ya está autenticado y visita la raíz o la landing (en móvil), enviarlo al día activo
     if (pathname === '/' || (isMobile && pathname === '/landing')) {
-      return NextResponse.redirect(new URL('/today', request.url))
+      return redirectWithCookies('/today', request, response)
     }
     return response
   }
@@ -110,7 +119,8 @@ export async function proxy(request: NextRequest) {
   // - En la app móvil Android: va DIRECTO a /login (no tiene sentido mostrar una landing de ventas web dentro de la app instalada)
   // - En Web de escritorio: la raíz lleva a /landing y el resto a /login
   const destination = isMobile || pathname !== '/' ? '/login' : '/landing'
-  return NextResponse.redirect(new URL(destination, request.url))
+  // Con sesión inválida Supabase borra sus cookies: el borrado también viaja
+  return redirectWithCookies(destination, request, response)
 }
 
 // Configuración de las rutas a interceptar

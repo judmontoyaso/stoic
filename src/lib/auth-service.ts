@@ -49,11 +49,11 @@ export async function signInWithGoogle(): Promise<{ success: boolean; error?: st
   if (Capacitor.isNativePlatform()) {
     try {
       await ensureSocialLoginInit()
+      // Sin `scopes`: el plugin ya pide email, profile y openid, y rechaza
+      // cualquier scope si MainActivity no implementa su interfaz modificada.
       const res = await SocialLogin.login({
         provider: 'google',
-        options: {
-          scopes: ['email', 'profile'],
-        },
+        options: {},
       })
 
       // El plugin devuelve idToken nativo de Google Play Services

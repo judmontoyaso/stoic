@@ -3,22 +3,22 @@ import type { CapacitorConfig } from '@capacitor/cli'
 const config: CapacitorConfig = {
   appId: 'app.stoicom.android',
   appName: 'StoiCom',
-  // La app carga stoicom.app (server.url); native-shell es solo la pantalla de
-  // carga que Capacitor exige. Apuntar a public/ metía los videos en el APK.
+  // La app carga stoicom.app (server.url); native-shell solo trae la página
+  // que se ve cuando stoicom.app no carga. Apuntar a public/ metía los videos
+  // en el APK.
   webDir: 'native-shell',
   appendUserAgent: 'StoiComApp/1.0 (Android)',
   server: {
     url: 'https://stoicom.app',
     androidScheme: 'https',
-    allowNavigation: [
-      'stoicom.app',
-      '*.stoicom.app',
-      '*.vercel.app',
-      '*.supabase.co',
-      '*.google.com',
-      'accounts.google.com',
-      '*.gstatic.com',
-    ],
+    // Sin esto, sin conexión sale la página de error de Chrome. Ojo: también
+    // aparece si una carga completa de página responde 4xx/5xx.
+    errorPath: 'index.html',
+    // Capacitor le da el puente nativo (SocialLogin, Purchases...) a cada
+    // origen de esta lista, así que solo van dominios propios. Lo demás,
+    // Mercado Pago o Lemon Squeezy incluidos, se abre en el navegador. El
+    // OAuth de Google no hace falta aquí: en la app va por el login nativo.
+    allowNavigation: ['stoicom.app', 'www.stoicom.app'],
   },
   plugins: {
     SplashScreen: {
