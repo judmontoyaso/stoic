@@ -31,7 +31,7 @@ with sync_playwright() as p:
     print("Esperando que cargue Instagram mobile...")
     for i in range(25):
         time.sleep(2)
-        for modal_text in ['Save', 'Save info', 'Save Info', 'Not now', 'Not Now', 'Ahora no', 'Guardar', 'Cancel', 'Cancelar']:
+        for modal_text in ['Not now', 'Not Now', 'Ahora no', 'Cancel', 'Cancelar', 'Save info', 'Save Info', 'Guardar']:
             m = page.locator(f"button:has-text('{modal_text}'), div[role='button']:has-text('{modal_text}')").first
             if m.is_visible():
                 print(f"   Descartando modal mobile: {modal_text}")
