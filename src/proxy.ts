@@ -36,6 +36,8 @@ function isPublicPath(pathname: string): boolean {
     pathname === '/renovar' ||               // destino de los vencidos: renovar o exportar
     pathname === '/api/export/journal' ||    // descarga del diario (valida sesión dentro)
     pathname === '/suscripcion' ||
+    pathname === '/eliminar-cuenta' ||       // exigida por Google Play: sin sesión explica cómo pedirla
+    pathname === '/api/account/delete' ||    // valida sesión dentro (sin aprobar o vencido también puede borrarse)
     pathname === '/terms' ||
     pathname === '/privacy' ||
     pathname === '/reembolsos' ||

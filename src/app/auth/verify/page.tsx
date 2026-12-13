@@ -228,6 +228,13 @@ export default function VerifyPage() {
           Salir y usar otra cuenta
         </button>
 
+        <a
+          href="/eliminar-cuenta"
+          className="block text-center text-[10px] text-slate-500 hover:text-red-400 transition-colors"
+        >
+          Eliminar mi cuenta
+        </a>
+
         <div className="text-center pt-2 border-t border-[var(--border-color)]">
           <p className="text-[9px] text-slate-550 dark:text-slate-450 uppercase tracking-widest font-black">
             Memento Mori · Carpe Diem
