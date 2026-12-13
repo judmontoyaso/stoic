@@ -1,4 +1,4 @@
-# Crea la llave de firma de StoiCom (una sola vez) y android\keystore.properties.
+﻿# Crea la llave de firma de StoiCom (una sola vez) y android\keystore.properties.
 #
 # keytool te pedirá la contraseña y tus datos: la contraseña la eliges tú y
 # no se guarda en git (*.jks y keystore.properties están en .gitignore).

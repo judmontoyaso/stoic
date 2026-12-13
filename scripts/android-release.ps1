@@ -1,4 +1,4 @@
-# Genera el Android App Bundle (AAB) firmado para subir a Google Play.
+﻿# Genera el Android App Bundle (AAB) firmado para subir a Google Play.
 #
 # Uso (desde la raíz del repo):
 #   .\scripts\android-release.ps1                  # mismo versionCode
