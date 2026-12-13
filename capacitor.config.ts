@@ -32,6 +32,11 @@ const config: CapacitorConfig = {
       style: 'DARK',
       backgroundColor: '#0a0a0f',
     },
+    LocalNotifications: {
+      // Recordatorios diarios (src/lib/native-reminders.ts)
+      smallIcon: 'ic_stat_stoicom',
+      iconColor: '#c9a84c',
+    },
     SocialLogin: {
       // Solo Google: los demás proveedores no se empaquetan (Facebook mete su SDK)
       providers: {

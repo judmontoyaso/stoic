@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import { refreshRemindersIfEnabled } from '@/lib/native-reminders'
 import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { Sunrise, Moon, Globe2, Play, Check, Sparkles } from 'lucide-react'
@@ -128,6 +129,8 @@ export default function PreferencesForm({
         }
       }
       await StoicDB.saveMyPrefs(prefs)
+      // En Android, mueve los recordatorios locales a las horas nuevas
+      await refreshRemindersIfEnabled()
       trackEvent(showTracks ? 'onboarding_completed' : 'prefs_updated', {
         timezone: prefs.timezone,
         morning_hour: prefs.morning_hour,
