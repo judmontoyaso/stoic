@@ -15,6 +15,18 @@ $android = Join-Path $root 'android'
 $props = Join-Path $android 'keystore.properties'
 $gradleFile = Join-Path $android 'app\build.gradle'
 
+# Capacitor 8 compila con Java 21. Una terminal abierta antes de instalar el
+# JDK conserva el JAVA_HOME viejo: se busca el 21 y se usa en este proceso.
+$jdk21 = Get-ChildItem 'C:\Program Files\Eclipse Adoptium' -Directory -Filter 'jdk-21*' -ErrorAction SilentlyContinue |
+    Sort-Object Name -Descending | Select-Object -First 1
+if ($jdk21) {
+    $env:JAVA_HOME = $jdk21.FullName
+    $env:Path = "$($jdk21.FullName)\bin;$env:Path"
+} elseif (-not ($env:JAVA_HOME -like '*21*')) {
+    Write-Error 'No encontré JDK 21. Instálalo: winget install EclipseAdoptium.Temurin.21.JDK'
+}
+Write-Host "Java: $env:JAVA_HOME"
+
 if (-not (Test-Path $props)) {
     Write-Error "Falta android\keystore.properties. Ejecuta primero .\scripts\android-keystore.ps1"
 }
