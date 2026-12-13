@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Check, Sparkles, ShieldCheck, Crown } from 'lucide-react'
 import { useIsNativeApp } from '@/hooks/useIsNativeApp'
+import type { PurchasesPackage } from '@revenuecat/purchases-capacitor'
 import toast from 'react-hot-toast'
 import {
   getSubscriptionOfferings,
@@ -22,7 +23,7 @@ interface SubscriptionModalProps {
 export default function SubscriptionModal({ isOpen, onClose, onSuccess }: SubscriptionModalProps) {
   const [selectedPlan, setSelectedPlan] = useState<'annual' | 'monthly'>('annual')
   const [loading, setLoading] = useState(false)
-  const [packages, setPackages] = useState<any[]>([])
+  const [packages, setPackages] = useState<PurchasesPackage[]>([])
   const isAndroid = useIsNativeApp()
 
   // Precio que cobra Play (moneda y monto locales del usuario). Play exige
