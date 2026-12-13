@@ -7,6 +7,8 @@ import { createClient } from '@/utils/supabase/client'
 import { track } from '@/lib/analytics'
 import { PROGRAM_PRICE, copLabel, usdLabel } from '@/lib/pricing'
 import { ttqIdentify, ttqTrack } from '@/lib/tiktok-pixel'
+import { useIsNativeApp } from '@/hooks/useIsNativeApp'
+import SubscriptionModal from '@/components/SubscriptionModal'
 
 // Primera entrada con Google: hasta tres puertas, una sola vez.
 //   1. Fundador vía Mercado Pago (LatAm: tarjeta, PSE, Nequi; el webhook aprueba)
@@ -23,6 +25,8 @@ export default function VerifyPage() {
     process.env.NEXT_PUBLIC_LEMONSQUEEZY_CHECKOUT_URL || DEFAULT_LS_URL
   )
   const [mpLoading, setMpLoading] = useState(false)
+  const isNative = useIsNativeApp()
+  const [paywallOpen, setPaywallOpen] = useState(false)
 
   const handleMercadoPago = useCallback(async () => {
     setMpLoading(true)
@@ -67,7 +71,8 @@ export default function VerifyPage() {
 
     try {
       const params = new URLSearchParams(window.location.search)
-      if (params.get('intent') === 'mercadopago') {
+      // En la app no hay Mercado Pago (Play exige su cobro)
+      if (params.get('intent') === 'mercadopago' && !window.navigator.userAgent.includes('StoiComApp')) {
         handleMercadoPago()
       }
     } catch {
@@ -125,11 +130,26 @@ export default function VerifyPage() {
             Activa tu acceso
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-450 leading-relaxed">
-            Tu cuenta de Google inició sesión. Elige tu método de pago para activar tu
-            <span className="font-bold"> Matrícula Anual</span> o ingresa tu código de invitación.
+            Tu cuenta de Google inició sesión. {isNative ? 'Suscríbete para activar' : 'Elige tu método de pago para activar'} tu
+            <span className="font-bold"> {isNative ? 'acceso' : 'Matrícula Anual'}</span> o ingresa tu código de invitación.
           </p>
         </div>
 
+        {isNative ? (
+          <div className="space-y-3">
+            <button
+              type="button"
+              onClick={() => setPaywallOpen(true)}
+              className="block w-full py-2.5 rounded-lg bg-[var(--primary-gold)] text-[#0a0a0f] text-center text-sm font-bold hover:opacity-90 transition-opacity"
+            >
+              Ver planes · 7 días gratis
+            </button>
+            <p className="text-[10px] text-slate-500 text-center leading-relaxed">
+              Pago seguro con Google Play. Cancela cuando quieras desde Play Store.
+            </p>
+            <SubscriptionModal isOpen={paywallOpen} onClose={() => setPaywallOpen(false)} />
+          </div>
+        ) : (
         <div className="space-y-3">
           <p className="text-[10px] text-slate-500 text-center uppercase tracking-widest font-bold">
             Matrícula Anual · Pago único (sin suscripción)
@@ -173,6 +193,7 @@ export default function VerifyPage() {
             <a href="/reembolsos" className="text-[var(--primary-gold)] hover:underline">política de reembolsos</a>.
           </p>
         </div>
+        )}
 
         <form onSubmit={handleVerify} className="space-y-3 pt-4 border-t border-[var(--border-color)]">
           <div className="flex flex-col gap-1.5">
