@@ -3,12 +3,14 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Check, Sparkles, ShieldCheck, Crown } from 'lucide-react'
-import { Capacitor } from '@capacitor/core'
+import { useIsNativeApp } from '@/hooks/useIsNativeApp'
+import type { PurchasesPackage } from '@revenuecat/purchases-capacitor'
 import toast from 'react-hot-toast'
 import {
   getSubscriptionOfferings,
   purchaseSubscription,
   restoreGooglePurchases,
+  waitForAccessApproval,
 } from '@/lib/revenuecat'
 import { copLabel, usdLabel, copMonthlyLabel, usdMonthlyLabel } from '@/lib/pricing'
 
@@ -21,8 +23,30 @@ interface SubscriptionModalProps {
 export default function SubscriptionModal({ isOpen, onClose, onSuccess }: SubscriptionModalProps) {
   const [selectedPlan, setSelectedPlan] = useState<'annual' | 'monthly'>('annual')
   const [loading, setLoading] = useState(false)
-  const [packages, setPackages] = useState<any[]>([])
-  const isAndroid = Capacitor.isNativePlatform()
+  const [packages, setPackages] = useState<PurchasesPackage[]>([])
+  const isAndroid = useIsNativeApp()
+
+  // Precio que cobra Play (moneda y monto locales del usuario). Play exige
+  // mostrar el precio real; los de pricing.ts quedan solo como respaldo
+  // mientras cargan los paquetes.
+  const annualPkg = packages.find((p) => p.packageType === 'ANNUAL' || p.identifier.includes('annual'))
+  const monthlyPkg = packages.find((p) => p.packageType === 'MONTHLY' || p.identifier.includes('month'))
+  const annualPrice: string | undefined = annualPkg?.product?.priceString
+  const monthlyPrice: string | undefined = monthlyPkg?.product?.priceString
+
+  // La compra ya pasó en Play; el acceso llega cuando el webhook aprueba.
+  const finishWithAccess = async (okMessage: string) => {
+    const approved = await waitForAccessApproval()
+    if (approved) {
+      toast.success(okMessage, { icon: '🏛️' })
+      if (onSuccess) onSuccess()
+      onClose()
+      window.location.href = '/today'
+    } else {
+      toast('Pago recibido. Tu acceso se activa en unos minutos; vuelve a abrir la app.', { icon: '⏳', duration: 8000 })
+      onClose()
+    }
+  }
 
   useEffect(() => {
     if (isOpen && isAndroid) {
@@ -39,11 +63,7 @@ export default function SubscriptionModal({ isOpen, onClose, onSuccess }: Subscr
 
     // Si estamos en la app Android nativa: Google Play Billing con RevenueCat
     if (isAndroid) {
-      const pkg = packages.find((p) =>
-        selectedPlan === 'annual'
-          ? p.packageType === 'ANNUAL' || p.identifier.includes('annual')
-          : p.packageType === 'MONTHLY' || p.identifier.includes('month')
-      ) || packages[0]
+      const pkg = selectedPlan === 'annual' ? annualPkg : monthlyPkg
 
       if (!pkg) {
         toast.error('Cargando paquetes de Google Play...')
@@ -52,13 +72,14 @@ export default function SubscriptionModal({ isOpen, onClose, onSuccess }: Subscr
       }
 
       const res = await purchaseSubscription(pkg)
-      setLoading(false)
 
       if (res.success) {
-        toast.success('¡Bienvenido a StoiCom Premium!', { icon: '🏛️' })
-        if (onSuccess) onSuccess()
-        onClose()
-      } else if (res.error && !res.error.includes('cancelada')) {
+        await finishWithAccess('¡Bienvenido a StoiCom Premium!')
+        setLoading(false)
+        return
+      }
+      setLoading(false)
+      if (res.error && !res.error.includes('cancelada')) {
         toast.error(res.error)
       }
       return
@@ -72,12 +93,11 @@ export default function SubscriptionModal({ isOpen, onClose, onSuccess }: Subscr
   const handleRestore = async () => {
     setLoading(true)
     const { success, isPremium } = await restoreGooglePurchases()
-    setLoading(false)
     if (success && isPremium) {
-      toast.success('Suscripción restaurada con éxito')
-      if (onSuccess) onSuccess()
-      onClose()
+      await finishWithAccess('Suscripción restaurada con éxito')
+      setLoading(false)
     } else {
+      setLoading(false)
       toast('No se encontraron compras activas en esta cuenta de Google', { icon: 'ℹ️' })
     }
   }
@@ -131,11 +151,12 @@ export default function SubscriptionModal({ isOpen, onClose, onSuccess }: Subscr
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-bold text-slate-100">Plan Anual</p>
-                  <p className="text-xs text-slate-400">7 días gratis, luego {copLabel} COP / año ({usdLabel} USD)</p>
+                  <p className="text-xs text-slate-400">
+                    7 días gratis, luego {annualPrice ?? `${copLabel} COP (${usdLabel} USD)`} / año
+                  </p>
                 </div>
                 <div className="text-right">
-                  <span className="text-lg font-black text-[#c9a84c]">~{usdLabel}/año</span>
-                  <p className="text-[10px] text-slate-400">$2.08 USD / mes</p>
+                  <span className="text-lg font-black text-[#c9a84c]">{annualPrice ?? `~${usdLabel}`}/año</span>
                 </div>
               </div>
             </div>
@@ -155,8 +176,8 @@ export default function SubscriptionModal({ isOpen, onClose, onSuccess }: Subscr
                   <p className="text-xs text-slate-400">Flexibilidad total, sin compromiso</p>
                 </div>
                 <div className="text-right">
-                  <span className="text-base font-bold text-slate-200">{usdMonthlyLabel}/mes</span>
-                  <p className="text-[10px] text-slate-400">{copMonthlyLabel} COP</p>
+                  <span className="text-base font-bold text-slate-200">{monthlyPrice ?? usdMonthlyLabel}/mes</span>
+                  {!monthlyPrice && <p className="text-[10px] text-slate-400">{copMonthlyLabel} COP</p>}
                 </div>
               </div>
             </div>

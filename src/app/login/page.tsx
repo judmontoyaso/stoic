@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Loader2, Mail, ArrowRight, KeyRound } from 'lucide-react'
 import toast from 'react-hot-toast'
+import { Capacitor } from '@capacitor/core'
 import { signInWithGoogle, requestEmailOtp, verifyEmailOtp } from '@/lib/auth-service'
 
 const OAUTH_ERRORS: Record<string, string> = {
@@ -44,7 +45,8 @@ function LoginForm() {
         toast.error(res.error)
       } else if (res.success) {
         toast.success('Sesión iniciada con éxito')
-        if (intent === 'mercadopago') {
+        // En la app no hay Mercado Pago: el proxy lleva al paywall de Play
+        if (intent === 'mercadopago' && !Capacitor.isNativePlatform()) {
           router.push('/landing#precios')
         } else {
           router.push('/today')

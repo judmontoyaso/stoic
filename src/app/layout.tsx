@@ -5,6 +5,7 @@ import Sidebar from "@/components/Sidebar"
 import MobileTabBar from "@/components/MobileTabBar"
 import PageTransition from "@/components/PageTransition"
 import RegisterSW from "@/components/RegisterSW"
+import { NativeRemindersSync } from "@/components/NativeReminders"
 import TikTokPixel from "@/components/TikTokPixel"
 import { TIKTOK_PIXEL_ID } from "@/lib/tiktok-pixel"
 import { Toaster } from "react-hot-toast"
@@ -74,6 +75,7 @@ export default async function RootLayout({
     pathname === '/terms' ||
     pathname === '/privacy' ||
     pathname === '/reembolsos' ||
+    pathname === '/eliminar-cuenta' ||
     pathname.startsWith('/auth/')
 
   return (
@@ -104,6 +106,7 @@ export default async function RootLayout({
       <body className={`${inter.variable} ${cinzel.variable} antialiased bg-[var(--background)] text-[var(--foreground)] flex flex-col md:flex-row min-h-screen transition-colors duration-200`}>
         <TikTokPixel />
         <RegisterSW />
+        <NativeRemindersSync />
         <Toaster 
           position="top-right"
           toastOptions={{

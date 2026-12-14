@@ -24,22 +24,9 @@ allprojects {
     }
 }
 
-subprojects {
-    afterEvaluate { project ->
-        if (project.hasProperty('android')) {
-            project.android {
-                compileOptions {
-                    sourceCompatibility = JavaVersion.VERSION_17
-                    targetCompatibility = JavaVersion.VERSION_17
-                }
-            }
-        }
-    }
-    tasks.withType(JavaCompile).configureEach {
-        sourceCompatibility = JavaVersion.VERSION_17.toString()
-        targetCompatibility = JavaVersion.VERSION_17.toString()
-    }
-}
+// Sin forzar versión de Java a los plugins: cada uno declara la suya
+// (Capacitor 8 usa 21, RevenueCat 17) y forzarla rompe su Kotlin. Se compila
+// con JDK 21 (scripts/android-release.ps1 lo selecciona).
 
 task clean(type: Delete) {
     delete rootProject.buildDir

@@ -57,10 +57,10 @@ with sync_playwright() as p:
 
     # Esperar interfaz
     print("   Esperando interfaz de Instagram...")
-    create_btn = page.locator("svg[aria-label='New post'], svg[aria-label='Nuevo post'], svg[aria-label='Crear'], svg[aria-label='Create']").first
+    create_btn = page.locator("svg[aria-label='Post'], svg[aria-label='New post'], svg[aria-label='Nuevo post'], svg[aria-label='Crear'], svg[aria-label='Create']").first
     for i in range(25):
         time.sleep(2)
-        for modal_text in ['Save', 'Save info', 'Save Info', 'Not now', 'Not Now', 'Ahora no', 'Guardar']:
+        for modal_text in ['Not now', 'Not Now', 'Ahora no', 'Cancel', 'Cancelar', 'Save info', 'Save Info']:
             m = page.locator(f"button:has-text('{modal_text}'), div[role='button']:has-text('{modal_text}')").first
             if m.is_visible():
                 print(f"   Descartando modal: {modal_text}")

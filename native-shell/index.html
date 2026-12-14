@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0a0a0f" />
   <title>StoiCom</title>
+  <!--
+    Capacitor muestra esta página (server.errorPath) cuando stoicom.app no
+    carga. Se sirve como https://stoicom.app/index.html, pero solo este
+    archivo sale del APK: cualquier otro recurso relativo (una imagen, un CSS)
+    se pediría a la red y sin conexión no llega. Por eso todo va en línea.
+  -->
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -20,15 +26,6 @@
       text-align: center;
       padding: 24px;
     }
-    .emblem {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      border: 2px solid rgba(201, 168, 76, 0.5);
-      margin-bottom: 20px;
-      object-fit: cover;
-      animation: pulse 2s infinite ease-in-out;
-    }
     .title {
       font-size: 1.6rem;
       font-weight: 900;
@@ -43,53 +40,56 @@
       color: #94a3b8;
       margin-top: 8px;
     }
-    .spinner {
+    .message {
       margin-top: 32px;
-      width: 32px;
-      height: 32px;
-      border: 3px solid rgba(201, 168, 76, 0.2);
-      border-top-color: #c9a84c;
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
+      max-width: 280px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #cbd5e1;
     }
-    .status {
-      margin-top: 16px;
+    .hint {
+      margin-top: 8px;
+      max-width: 280px;
       font-size: 0.8rem;
+      line-height: 1.5;
       color: #64748b;
     }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 0.85; }
-      50% { transform: scale(1.04); opacity: 1; border-color: rgba(201, 168, 76, 0.9); }
+    .retry {
+      margin-top: 24px;
+      padding: 10px 24px;
+      background: #c9a84c;
+      color: #0a0a0f;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
     }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    .retry:disabled { opacity: 0.6; }
   </style>
 </head>
 <body>
-  <img src="sculpture.png" alt="StoiCom" class="emblem" onerror="this.style.display='none'" />
   <h1 class="title">STOI<span>COM</span></h1>
   <p class="subtitle">Entrenamiento Estoico y Comunicación</p>
-  <div class="spinner"></div>
-  <p id="status-msg" class="status">Iniciando aplicación...</p>
+  <p class="message">No pudimos abrir StoiCom. Revisa tu conexión a internet.</p>
+  <p class="hint">Si se fue la señal, la app se abre sola cuando vuelva.</p>
+  <button id="retry" class="retry" type="button">Reintentar</button>
 
   <script>
-    const targetUrl = 'https://stoicom.app';
-    setTimeout(function() {
-      try {
-        window.location.replace(targetUrl);
-      } catch (e) {
-        window.location.href = targetUrl;
-      }
-    }, 300);
+    var APP_URL = 'https://stoicom.app/';
+    var button = document.getElementById('retry');
 
-    // Timeout de seguridad si el emulador no tiene conexión
-    setTimeout(function() {
-      const msg = document.getElementById('status-msg');
-      if (msg) {
-        msg.innerHTML = 'Verificando conexión con el servidor estoico...<br><button onclick="window.location.reload()" style="margin-top:12px;padding:8px 16px;background:#c9a84c;color:#0a0a0f;border:none;border-radius:6px;font-weight:bold;cursor:pointer">Reintentar</button>';
-      }
-    }, 4500);
+    function retry() {
+      button.disabled = true;
+      button.textContent = 'Abriendo…';
+      // replace: que el botón atrás no vuelva a esta página
+      window.location.replace(APP_URL);
+    }
+
+    button.addEventListener('click', retry);
+    // Al abrir la página no se reintenta solo: si el servidor sigue caído,
+    // Capacitor volvería a traer aquí y quedaría en bucle.
+    window.addEventListener('online', retry);
   </script>
 </body>
 </html>

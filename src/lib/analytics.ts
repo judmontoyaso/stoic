@@ -14,6 +14,8 @@ export type EventName =
   | 'journal_entry_saved'
   | 'push_subscribed'
   | 'push_unsubscribed'
+  | 'reminders_enabled'
+  | 'reminders_disabled'
   | 'prefs_updated'
 
 export function track(name: EventName, props?: Record<string, unknown>): void {

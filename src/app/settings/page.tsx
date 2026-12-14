@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { Sliders } from 'lucide-react'
 import PreferencesForm from '@/components/PreferencesForm'
@@ -29,6 +30,11 @@ export default function SettingsPage() {
       />
       <PreferencesForm afterSaveHref="/settings" />
       <ReferralCodes />
+      <div className="pt-4 border-t border-[var(--border-color)] text-center">
+        <Link href="/eliminar-cuenta" className="text-xs text-slate-500 hover:text-red-400 transition-colors">
+          Eliminar mi cuenta
+        </Link>
+      </div>
     </motion.div>
   )
 }

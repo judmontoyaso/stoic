@@ -8,6 +8,7 @@ import {
   type CustomerInfo,
 } from '@revenuecat/purchases-capacitor'
 import { createClient } from '@/utils/supabase/client'
+import { readAccess, canUseProgram } from '@/lib/access'
 
 /**
  * Cliente de monetización para Google Play Store mediante RevenueCat.
@@ -117,6 +118,27 @@ export async function restoreGooglePurchases(): Promise<{ success: boolean; isPr
     console.error('Error al restaurar compras:', err)
     return { success: false, isPremium: false }
   }
+}
+
+/**
+ * Espera a que el webhook de RevenueCat apruebe al usuario en Supabase.
+ *
+ * La compra se confirma en el teléfono al instante, pero el acceso vive en
+ * app_metadata, que llega dentro del JWT: hasta refrescar la sesión, el proxy
+ * seguiría viendo al usuario sin aprobar y lo devolvería al paywall.
+ */
+export async function waitForAccessApproval(timeoutMs = 20000): Promise<boolean> {
+  const supabase = createClient()
+  const deadline = Date.now() + timeoutMs
+  while (Date.now() < deadline) {
+    const { data } = await supabase.auth.refreshSession()
+    const meta = data.user?.app_metadata
+    // Aprobado Y vigente: un renovador ya tenía stoicom_approved, lo que
+    // cambia es stoicom_expires_at
+    if (meta?.stoicom_approved === true && canUseProgram(readAccess(meta))) return true
+    await new Promise((r) => setTimeout(r, 2000))
+  }
+  return false
 }
 
 /**

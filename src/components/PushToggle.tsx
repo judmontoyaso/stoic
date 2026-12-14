@@ -4,6 +4,8 @@ import { useEffect, useState, useCallback } from 'react'
 import { Bell, BellOff } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { track } from '@/lib/analytics'
+import { useIsNativeApp } from '@/hooks/useIsNativeApp'
+import { NativeReminderToggle } from '@/components/NativeReminders'
 
 // navigator.serviceWorker.ready no resuelve nunca si el SW no llegó a
 // registrarse: con timeout el botón falla con mensaje en vez de colgarse
@@ -27,7 +29,14 @@ interface PushToggleProps {
   collapsed?: boolean
 }
 
+// En la app Android no hay Web Push: los recordatorios son notificaciones
+// locales que programa el teléfono.
 export default function PushToggle({ collapsed = false }: PushToggleProps) {
+  const isNative = useIsNativeApp()
+  return isNative ? <NativeReminderToggle collapsed={collapsed} /> : <WebPushToggle collapsed={collapsed} />
+}
+
+function WebPushToggle({ collapsed = false }: PushToggleProps) {
   const [supported, setSupported] = useState(false)
   const [subscribed, setSubscribed] = useState(false)
   const [busy, setBusy] = useState(false)

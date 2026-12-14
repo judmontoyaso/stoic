@@ -7,6 +7,8 @@ import toast from 'react-hot-toast'
 import { createClient } from '@/utils/supabase/client'
 import { readAccess, type Access } from '@/lib/access'
 import { copLabel, usdLabel } from '@/lib/pricing'
+import { useIsNativeApp } from '@/hooks/useIsNativeApp'
+import SubscriptionModal from '@/components/SubscriptionModal'
 
 // Destino de quien se le venció el año. El proxy manda aquí a todo
 // aprobado sin vigencia viva.
@@ -31,6 +33,8 @@ export default function RenovarPage() {
   const [email, setEmail] = useState<string | null>(null)
   const [checkoutUrl, setCheckoutUrl] = useState<string | null>(null)
   const [mpLoading, setMpLoading] = useState(false)
+  const isNative = useIsNativeApp()
+  const [paywallOpen, setPaywallOpen] = useState(false)
 
   useEffect(() => {
     createClient().auth.getUser().then(({ data: { user } }) => {
@@ -149,12 +153,28 @@ export default function RenovarPage() {
 
         <div className="mt-7 border-t border-slate-800 pt-6">
           <p className="text-xs leading-relaxed text-slate-500">
-            {enGracia
+            {isNative
+              ? 'Suscríbete con Google Play para volver al programa. Puedes cancelar cuando quieras desde Play Store.'
+              : enGracia
               ? 'Renuevas al mismo precio que pagaste la primera vez. Ese precio es tuyo mientras no dejes vencer el acceso.'
               : 'El precio que tenías ya no aplica cuando se deja vencer el acceso. Este es el de hoy.'}
           </p>
 
-          {MP_ENABLED && (
+          {isNative && (
+            <>
+              <button
+                type="button"
+                onClick={() => setPaywallOpen(true)}
+                className="mt-4 w-full rounded px-6 py-3 text-sm font-bold uppercase tracking-wider text-[#0a0a0f] transition-opacity hover:opacity-90"
+                style={{ background: GOLD }}
+              >
+                Renovar con Google Play
+              </button>
+              <SubscriptionModal isOpen={paywallOpen} onClose={() => setPaywallOpen(false)} />
+            </>
+          )}
+
+          {!isNative && MP_ENABLED && (
             <button
               type="button"
               onClick={handleMercadoPago}
@@ -166,7 +186,7 @@ export default function RenovarPage() {
             </button>
           )}
 
-          {checkoutUrl && (
+          {!isNative && checkoutUrl && (
             <a
               href={checkoutUrl}
               className="mt-3 block w-full rounded border border-slate-700 px-6 py-3 text-center text-sm font-bold uppercase tracking-wider text-slate-300 transition-colors hover:bg-slate-800"
