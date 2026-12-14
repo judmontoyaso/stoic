@@ -25,6 +25,7 @@ export default function MobileTabBar() {
     pathname === '/terms' ||
     pathname === '/privacy' ||
     pathname === '/reembolsos' ||
+    pathname === '/eliminar-cuenta' ||
     pathname.startsWith('/auth/')
 
   if (isPublicPage) return null

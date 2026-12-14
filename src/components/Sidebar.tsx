@@ -38,6 +38,7 @@ export default function Sidebar() {
     pathname === '/terms' ||
     pathname === '/privacy' ||
     pathname === '/reembolsos' ||
+    pathname === '/eliminar-cuenta' ||
     pathname.startsWith('/auth/')
 
   useEffect(() => {

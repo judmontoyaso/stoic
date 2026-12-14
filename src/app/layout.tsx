@@ -75,6 +75,7 @@ export default async function RootLayout({
     pathname === '/terms' ||
     pathname === '/privacy' ||
     pathname === '/reembolsos' ||
+    pathname === '/eliminar-cuenta' ||
     pathname.startsWith('/auth/')
 
   return (
