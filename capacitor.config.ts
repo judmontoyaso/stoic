@@ -32,6 +32,12 @@ const config: CapacitorConfig = {
       style: 'DARK',
       backgroundColor: '#0a0a0f',
     },
+    // En Android 15+ (edge-to-edge) las barras las maneja SystemBars de
+    // Capacitor 8. Con DEFAULT sigue el tema del teléfono: en modo claro
+    // ponía íconos oscuros sobre el fondo oscuro y la hora no se veía.
+    SystemBars: {
+      style: 'DARK',
+    },
     LocalNotifications: {
       // Recordatorios diarios (src/lib/native-reminders.ts)
       smallIcon: 'ic_stat_stoicom',

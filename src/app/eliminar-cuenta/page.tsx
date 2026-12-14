@@ -21,6 +21,8 @@ export default function EliminarCuentaPage() {
     createClient()
       .auth.getUser()
       .then(({ data: { user } }) => setEmail(user?.email ?? null))
+      // Sin red o sin Supabase: mostrar las instrucciones, no "Cargando…" eterno
+      .catch(() => setEmail(null))
   }, [])
 
   const handleDelete = async (e: React.FormEvent) => {
@@ -57,7 +59,7 @@ export default function EliminarCuentaPage() {
 
         {done ? (
           <>
-            <p className="text-sm leading-relaxed text-slate-400">
+            <p className="text-sm leading-relaxed text-slate-300">
               Tu cuenta y todo tu contenido personal fueron eliminados. Gracias por practicar con nosotros.
             </p>
             <Link href="/login" className="block text-center text-sm font-bold text-[#c9a84c] hover:underline">
@@ -66,7 +68,7 @@ export default function EliminarCuentaPage() {
           </>
         ) : (
           <>
-            <div className="space-y-2 text-sm leading-relaxed text-slate-400">
+            <div className="space-y-2 text-sm leading-relaxed text-slate-300">
               <p>Al eliminar tu cuenta se borran de forma permanente:</p>
               <ul className="list-disc space-y-1 pl-5 text-xs">
                 <li>Tu diario, exámenes nocturnos y análisis de IA.</li>
@@ -90,7 +92,7 @@ export default function EliminarCuentaPage() {
             {email === undefined ? (
               <p className="text-xs uppercase tracking-widest text-slate-600">Cargando…</p>
             ) : email === null ? (
-              <div className="space-y-3 border-t border-slate-800 pt-5 text-sm text-slate-400">
+              <div className="space-y-3 border-t border-slate-800 pt-5 text-sm text-slate-300">
                 <p>
                   <Link href="/login" className="font-bold text-[#c9a84c] hover:underline">
                     Inicia sesión

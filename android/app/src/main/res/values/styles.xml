@@ -14,6 +14,11 @@
         <item name="windowNoTitle">true</item>
         <item name="android:background">@color/backgroundColor</item>
         <item name="android:windowBackground">@color/backgroundColor</item>
+        <!-- Barras de sistema oscuras (#0a0a0f): íconos claros. Sin esto, con
+             el teléfono en modo claro DayNight pone íconos oscuros y la hora
+             no se ve. -->
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
     </style>
 
 
