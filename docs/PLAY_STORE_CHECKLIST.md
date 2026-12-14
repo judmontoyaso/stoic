@@ -11,13 +11,15 @@ Rama: `feat/android-play-release`. La app Android carga `https://stoicom.app`, a
 - [x] Scripts de firma y build: `scripts/android-keystore.ps1` y `scripts/android-release.ps1`.
 
 ## 1. En este PC
-- [ ] Instalar JDK 21 (Capacitor 8 lo exige): `winget install EclipseAdoptium.Temurin.21.JDK` y apuntar `JAVA_HOME` a él.
-- [ ] `.\scripts\android-keystore.ps1`: crea la llave de subida. **Guarda el .jks y la contraseña fuera del PC.**
-- [ ] `.\scripts\android-release.ps1` genera `android\app\build\outputs\bundle\release\app-release.aab`.
+- [x] Instalar JDK 21 (Capacitor 8 lo exige): `winget install EclipseAdoptium.Temurin.21.JDK`.
+- [x] `.\scripts\android-keystore.ps1`: crea la llave de subida. **Guarda el .jks y la contraseña fuera del PC.**
+- [x] `.\scripts\android-release.ps1` genera `android\app\build\outputs\bundle\release\app-release.aab`.
+- [x] Probado en emulador (Pixel 7, Android 16): abre directo en el login, barra de estado legible, `/eliminar-cuenta` sin navegación de la app.
 - [ ] Probar en un teléfono real: login con Google, paywall, recordatorios y eliminar una cuenta de prueba.
 
 ## 2. Vercel (web)
-- [ ] Desplegar la rama (merge a `main`).
+- [ ] Revisar **Settings → Git → Production Branch**. Ojo: el último despliegue a producción es del 19 de octubre (5bfb910); los commits posteriores de `main` salieron como *Preview*, por eso stoicom.app todavía muestra $199.000 / $59 y la landing con pagos externos dentro de la app.
+- [ ] Fusionar el PR a `main` y confirmar que el despliegue sale como **Production** (o promoverlo con "Promote to Production").
 - [ ] Variables: `NEXT_PUBLIC_REVENUECAT_GOOGLE_API_KEY` y `REVENUECAT_WEBHOOK_SECRET`.
 
 ## 3. Google Play Console
