@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;600&display=block" rel="stylesheet">
+<style>
+  html,body{margin:0;width:1024px;height:500px;overflow:hidden;background:#0a0a0f}
+  .wrap{position:relative;width:1024px;height:500px;
+    background:
+      radial-gradient(ellipse 520px 320px at 300px 250px, rgba(201,168,76,.16), transparent 70%),
+      radial-gradient(ellipse 700px 500px at 900px 520px, rgba(201,168,76,.06), transparent 70%),
+      #0a0a0f;}
+  .medal{position:absolute;left:120px;top:90px;width:320px;height:320px;border-radius:50%;
+    background:#f4f1ea;border:6px solid #c9a84c;box-shadow:0 0 60px rgba(201,168,76,.25);
+    display:flex;align-items:center;justify-content:center}
+  .medal img{width:250px;height:250px}
+  .text{position:absolute;left:500px;top:0;height:500px;width:470px;display:flex;flex-direction:column;justify-content:center}
+  .brand{font-family:Cinzel,serif;font-weight:700;font-size:64px;letter-spacing:10px;color:#f4f1ea;margin:0}
+  .brand span{color:#c9a84c}
+  .rule{width:90px;height:2px;background:#c9a84c;margin:22px 0 26px}
+  .claim{font-family:Cinzel,serif;font-weight:500;font-size:34px;line-height:1.25;color:#f4f1ea;margin:0}
+  .claim em{font-style:normal;color:#c9a84c}
+  .sub{font-family:Inter,sans-serif;font-size:19px;color:#8a8a95;margin-top:22px;letter-spacing:.5px}
+</style></head>
+<body><div class="wrap">
+  <div class="medal"><img src="../../../public/icon-512.png"></div>
+  <div class="text">
+    <p class="brand">STOI<span>COM</span></p>
+    <div class="rule"></div>
+    <p class="claim">Entrena cómo hablas.<br><em>Con los demás y contigo.</em></p>
+    <div class="sub">Un ejercicio real al día · Filosofía estoica</div>
+  </div>
+</div></body></html>
