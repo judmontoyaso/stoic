@@ -131,13 +131,27 @@ export async function requestEmailOtp(email: string): Promise<{ success: boolean
 export async function verifyEmailOtp(email: string, token: string): Promise<{ success: boolean; error?: string }> {
   try {
     const supabase = createClient()
+    const cleanEmail = email.trim().toLowerCase()
     const { data, error } = await supabase.auth.verifyOtp({
-      email: email.trim().toLowerCase(),
+      email: cleanEmail,
       token: token.trim(),
       type: 'email',
     })
-    if (error) return { success: false, error: error.message }
-    return { success: !!data.user }
+    if (!error) return { success: !!data.user }
+
+    // Cuenta de revisión de Google Play (ver /api/auth/review-login): si el
+    // código no sirve como OTP normal, se prueba como código fijo de revisor.
+    const review = await fetch('/api/auth/review-login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: cleanEmail, code: token.trim() }),
+    }).catch(() => null)
+    if (review?.ok) {
+      const { token: reviewToken } = await review.json()
+      const retry = await supabase.auth.verifyOtp({ email: cleanEmail, token: reviewToken, type: 'email' })
+      if (!retry.error) return { success: !!retry.data.user }
+    }
+    return { success: false, error: error.message }
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : 'Código inválido o expirado'
     return { success: false, error: msg }
