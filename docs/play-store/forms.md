@@ -19,11 +19,12 @@ Política de privacidad: https://stoicom.app/privacy
 | Eliminación de cuenta | URL: https://stoicom.app/eliminar-cuenta · también dentro de la app (Ajustes → Eliminar mi cuenta) |
 
 ### Acceso a la app (para los revisores de Google)
-Hace falta una cuenta **aprobada y con acceso vigente**, porque sin ella la app se queda en el paywall.
-Instrucciones para el revisor:
-> Toca "Enviar código de 6 dígitos", escribe el correo de prueba y usa el código fijo que indicamos aquí.
-> (Pendiente: crear la cuenta de prueba. El login por código manda un correo real, así que el revisor necesita
-> una cuenta con contraseña o un código fijo. Ver "Pendientes".)
+Cuenta: **revisor@stoicom.app**, ya creada en producción con acceso hasta el 31-12-2027.
+El código fijo está en `REVIEW_LOGIN_CODE`: en `.env.local`, que no se sube a git, y en Vercel. **No lo pongas en el repo.**
+Texto para Play Console → Acceso a la app → Agregar instrucciones:
+> 1. En la pantalla de inicio, escribe revisor@stoicom.app en "Recibir código de acceso" y toca "Enviar código de 6 dígitos".
+> 2. Escribe el código <CÓDIGO> y confirma. No hace falta abrir ningún correo.
+> 3. La cuenta tiene acceso completo, así que no aparece el paywall.
 
 ## Clasificación de contenido (cuestionario IARC)
 - Categoría: **Referencia, noticias o educación**.
@@ -52,9 +53,7 @@ Datos **recopilados** (ninguno se vende; los proveedores que actúan por cuenta 
 | Actividad en la app → **Otro contenido generado por el usuario** (diario, ánimo) | Obligatorio | Funcionalidad de la app, Personalización |
 | Identificadores → **ID de usuario** | Obligatorio | Funcionalidad de la app, Administración de la cuenta |
 
-Datos **compartidos**: depende de la decisión sobre TikTok.
-- **Si se quita TikTok de la app (recomendado):** *Ninguno*.
-- **Si se deja como está:** declarar *Correo electrónico* (con hash), *Interacciones con la app* e *ID de dispositivo u otros IDs* como **compartidos con terceros** para **Publicidad o marketing**. Además hay que actualizar /privacy, que hoy dice "sin rastreadores de terceros". Esa contradicción puede causar el rechazo de la app.
+Datos **compartidos**: **Ninguno**. La app no carga el Pixel de TikTok y las compras de Google Play no se reportan a TikTok. El Pixel solo existe en el sitio web y /privacy lo explica en la sección 6.
 
 ## Suscripciones (Monetize → Subscriptions)
 
@@ -67,7 +66,5 @@ Datos **compartidos**: depende de la decisión sobre TikTok.
 - En la web el anual es pago único sin renovación. En Play es suscripción con renovación automática. La ficha ya lo dice así.
 
 ## Pendientes
-1. **TikTok en la app:** decidir si se quita. Esto cambia la sección de seguridad de los datos.
-2. **Cuenta para revisores:** crear un usuario de prueba con acceso vigente y una forma de entrar que no dependa de un correo real.
-3. **Capturas del teléfono:** mínimo 2 y recomendado 4 a 8. Hacen falta pantallas con sesión iniciada (Hoy, Diario, Calendario, Programa), así que dependen del punto 2.
-4. **Ícono de la marca:** confirmar de dónde salió `public/icon-512.png`. Parece un ícono de banco de íconos (estilo Flaticon), y sus licencias gratis no permiten usarlo como logo de una app. Si es de ahí, conviene comprar la licencia o hacer uno propio.
+1. **Capturas del teléfono:** mínimo 2 y recomendado 4 a 8, tomadas con la cuenta de revisor.
+2. **Ícono de la marca:** confirmar de dónde salió `public/icon-512.png`. Parece de un banco de íconos tipo Flaticon, y sus licencias gratis no permiten usarlo como logo.
