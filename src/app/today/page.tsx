@@ -213,6 +213,22 @@ export default function TodayPage() {
                       )}
                     </div>
 
+                    {/* Los días que piden grabarse llevan directo a la
+                        medición: contar muletillas a mano es justo lo que
+                        la gente deja de hacer. */}
+                    {(item.dayNumber === 1 || /gr[aá]ba|muletilla/i.test(item.day.instructions)) && (
+                      <Link
+                        href="/voz"
+                        className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-[var(--primary-gold)]/30 bg-[var(--primary-gold)]/5 hover:bg-[var(--primary-gold)]/10 transition-colors"
+                      >
+                        <span className="text-sm text-[var(--foreground)]">
+                          <span className="font-bold">Mide tu voz aquí.</span>{' '}
+                          <span className="text-slate-300">Habla tres minutos y la app cuenta tus muletillas.</span>
+                        </span>
+                        <ArrowRight className="w-4 h-4 text-[var(--primary-gold)] shrink-0" />
+                      </Link>
+                    )}
+
                     <CompleteButton
                       completed={item.completedToday}
                       onClick={() => handleToggle(item)}

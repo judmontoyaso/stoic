@@ -5,17 +5,19 @@ Límites de Play: título 30, descripción corta 80, descripción completa 4000.
 
 ## Nombre de la app (30)
 
-StoiCom: Comunicación estoica
+StoiCom: Hablar en público
 
 ## Descripción corta (80)
 
-Muletillas, voz que tiembla, juntas que se te van. Un ejercicio real al día.
+Oratoria a diario: muletillas y voz que tiembla. Un ejercicio real cada día.
 
 ## Descripción completa
 
 Te interrumpieron a los doce segundos y no volviste a tomar la palabra en toda la junta. Grabaste el audio de WhatsApp tres veces. Sabes que te comunicas peor de lo que crees.
 
-StoiCom es un entrenamiento diario de comunicación con filosofía estoica. Cada día recibes un ejercicio para hacer en tu vida real, no para leerlo y olvidarlo: una conversación que llevas días aplazando, una auditoría de tus muletillas, un silencio sostenido a tiempo. Lo ejecutas y lo marcas. En la noche cierras el día por escrito.
+Antes de que instales: StoiCom no es gratis. El plan anual trae 7 días de prueba y después se cobra; el mensual se cobra desde el primer día. Lo decimos aquí arriba para que no te enteres después de llenar formularios.
+
+StoiCom es un entrenamiento diario de oratoria y comunicación con filosofía estoica, para hablar en público y también en la conversación de todos los días. Cada día recibes un ejercicio para hacer en tu vida real, no para leerlo y olvidarlo: una conversación que llevas días aplazando, una auditoría de tus muletillas, un silencio sostenido a tiempo. Lo ejecutas y lo marcas. En la noche cierras el día por escrito.
 
 CÓMO FUNCIONA UN DÍA
 
@@ -35,9 +37,10 @@ Cada programa avanza en tres fases de 30 días: percepción, acción y voluntad.
 
 TU AVANCE, MEDIDO CON LO TUYO
 
-El día 1 te grabas tres minutos hablando. Al final del programa te vuelves a grabar y comparas.
 Cada domingo ves los días cumplidos, los perdidos y el ánimo promedio de tu diario.
 Una vez al mes puedes pedir una lectura de tu diario que cita tus propias frases con su fecha.
+
+El día 1 hablas tres minutos dentro de la app y te devuelve cuántas muletillas dijiste, cuáles fueron y a cuántas palabras por minuto hablas, con la transcripción marcada. Cada medición nueva se compara contra ese primer día. El audio no se guarda.
 
 RECORDATORIOS
 
@@ -49,6 +52,17 @@ Tu diario solo lo lees tú. El dictado por voz es opcional y no se activa sin tu
 
 PRECIO
 
-StoiCom se usa con una suscripción anual o mensual de Google Play. El plan anual incluye 7 días de prueba gratis: si cancelas antes de que terminen, no se te cobra. Cancelas desde Play Store → Pagos y suscripciones. El precio en tu moneda aparece antes de confirmar.
+StoiCom se usa con una suscripción anual o mensual de Google Play. El plan anual incluye 7 días de prueba gratis: si cancelas antes de que terminen, no se te cobra. Cancelas desde Play Store → Pagos y suscripciones. Borrar la app o tu cuenta no cancela la suscripción: eso se hace en Play Store. El precio en tu moneda aparece antes de confirmar.
 
 Contacto: ayuda@stoicom.app
+
+## Por qué la ficha dice lo que dice (revisión de la competencia, 14 dic 2026)
+
+Se revisaron Orato, OratoGo, Dictio AI y Articulated, las apps de oratoria en español con más de 10.000 descargas en Play Colombia. Casi todas cobran con suscripción. Sus reseñas negativas se repiten en cuatro quejas:
+
+- Creían que era gratis y encontraron el cobro después de un cuestionario largo. Por eso el precio va en el segundo párrafo.
+- Borraron la cuenta durante la prueba y Google Play igual les cobró. Por eso se aclara que borrar la app o la cuenta no cancela la suscripción.
+- Querían que la app los evaluara y solo leían textos. Por eso StoiCom agregó la medición de voz y la ficha la explica con lo que mide.
+- Les pareció básica. El argumento contra eso son los 90 días de ejercicios en conversaciones reales.
+
+El título cambió de "Comunicación estoica" a "Hablar en público" porque en Play se busca "hablar en público" y "oratoria"; "estoica" casi no se busca.

@@ -24,7 +24,7 @@ export default function PrivacyPage() {
           <li><span className="font-semibold">Diario:</span> las entradas que escribes, incluido tu estado de ánimo si lo registras.</li>
           <li><span className="font-semibold">Preferencias:</span> zona horaria, horarios de correo y suscripciones de notificaciones push.</li>
           <li><span className="font-semibold">Uso:</span> eventos básicos de producto (p. ej. &ldquo;completó un día&rdquo;, &ldquo;guardó una entrada&rdquo;) para mejorar la aplicación. La app no muestra publicidad. Sobre la medición de anuncios en el sitio web, mira la sección 6.</li>
-          <li><span className="font-semibold">Voz (opcional):</span> si usas el dictado, la grabación se envía para transcribirla y <span className="font-semibold">no se almacena</span>: guardamos únicamente el texto resultante dentro de tu diario, más los minutos consumidos para aplicar el tope mensual.</li>
+          <li><span className="font-semibold">Voz (opcional):</span> si usas el dictado, la grabación se envía para transcribirla y <span className="font-semibold">no se almacena</span>: guardamos únicamente el texto resultante dentro de tu diario, más los minutos consumidos para aplicar el tope mensual. Si usas la medición de voz, guardamos la transcripción y los números de cada medición (muletillas, palabras por minuto, silencios largos) para compararlas; puedes borrar cada medición cuando quieras.</li>
         </ul>
       </section>
 
@@ -55,9 +55,9 @@ export default function PrivacyPage() {
             resultado y no las usamos para entrenar modelos.
           </li>
           <li>
-            <span className="font-semibold">Dictado por voz (Deepgram).</span> Es
-            opcional y está desactivado hasta que lo autorices de forma expresa
-            dentro de la aplicación. Al autorizarlo, el audio que grabes se envía a
+            <span className="font-semibold">Dictado y medición de voz (Deepgram).</span> Son
+            opcionales y están desactivados hasta que los autorices de forma expresa
+            dentro de la aplicación. Al autorizarlos, el audio que grabes se envía a
             Deepgram únicamente para convertirlo en texto. Puedes usar el diario
             escribiendo a mano y no perderás ninguna función.
           </li>

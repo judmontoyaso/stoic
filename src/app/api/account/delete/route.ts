@@ -31,6 +31,7 @@ const PERSONAL_TABLES = [
   'month_logs',
   'user_tracks',
   'user_prefs',
+  'voice_measurements',
   'transcription_usage',
   'push_subscriptions',
 ] as const
@@ -66,7 +67,10 @@ export async function POST(request: Request) {
   const fallos: string[] = []
   for (const table of PERSONAL_TABLES) {
     const { error } = await stoic.from(table).delete().eq('user_id', user.id)
-    if (error) fallos.push(`${table}: ${error.message}`)
+    // Una tabla que todavía no existe (migración sin aplicar) no tiene
+    // nada que borrar: no debe impedir que la persona elimine su cuenta.
+    const tablaInexistente = error && (error.code === '42P01' || error.code === 'PGRST205')
+    if (error && !tablaInexistente) fallos.push(`${table}: ${error.message}`)
   }
   if (user.email) {
     const { error } = await stoic.from('leads').delete().eq('email', user.email)
