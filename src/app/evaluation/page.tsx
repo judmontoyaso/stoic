@@ -118,6 +118,18 @@ export default function EvaluationPage() {
           a abrir. */}
       <MonthlyAnalysis />
 
+      <Link href="/voz" className="block">
+        <Card className="p-5 flex items-center justify-between gap-3 hover:border-[var(--primary-gold)]/40 transition-colors">
+          <div>
+            <p className="text-sm font-bold text-[var(--foreground)]">Medición de voz</p>
+            <p className="text-xs text-slate-300 mt-0.5">
+              Tus muletillas y tu ritmo, comparados con tu línea base.
+            </p>
+          </div>
+          <span className="text-xs font-bold text-[var(--primary-gold)] shrink-0">Medir →</span>
+        </Card>
+      </Link>
+
       {activeEvals.length === 0 ? (
         <EmptyState icon={<Award className="w-8 h-8 text-[var(--primary-gold)]" />}>
           <p className="text-sm">Aún no hay tracks iniciados que evaluar.</p>

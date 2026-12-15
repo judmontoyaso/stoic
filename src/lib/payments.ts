@@ -21,7 +21,9 @@ export interface PaymentRecord {
 }
 
 export async function recordPayment(p: PaymentRecord): Promise<void> {
-  if (p.status === 'approved') {
+  // Las compras de Google Play no se reportan a TikTok: la app declara en
+  // Play que no comparte datos con terceros.
+  if (p.status === 'approved' && p.provider !== 'googleplay') {
     const currency = (p.currency || (p.provider === 'mercadopago' ? 'COP' : 'USD')).toUpperCase()
     const value =
       typeof p.amount === 'number' && p.amount > 0

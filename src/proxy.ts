@@ -25,6 +25,7 @@ function isPublicPath(pathname: string): boolean {
     pathname.startsWith('/api/cron') ||      // manejan su propio token
     pathname.startsWith('/auth/') ||         // callback OAuth + verificación de código
     pathname.startsWith('/api/auth/verify-code') ||
+    pathname === '/api/auth/review-login' || // revisores de Google Play (desactivada sin sus variables)
     pathname.startsWith('/api/leads/') ||        // captación pública (landing)
     pathname === '/api/becas' ||                 // aplicaciones a becas (público)
     pathname.startsWith('/api/checkout/') ||     // crea la preferencia de pago (valida sesión dentro)

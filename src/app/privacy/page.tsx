@@ -6,7 +6,7 @@ export const metadata = {
 
 // Página pública (listada en el proxy): visible sin sesión.
 
-const UPDATED = '6 de agosto de 2026'
+const UPDATED = '13 de diciembre de 2026'
 
 export default function PrivacyPage() {
   return (
@@ -23,8 +23,8 @@ export default function PrivacyPage() {
           <li><span className="font-semibold">Progreso:</span> qué días del programa completas, retos y fechas de inicio.</li>
           <li><span className="font-semibold">Diario:</span> las entradas que escribes, incluido tu estado de ánimo si lo registras.</li>
           <li><span className="font-semibold">Preferencias:</span> zona horaria, horarios de correo y suscripciones de notificaciones push.</li>
-          <li><span className="font-semibold">Uso:</span> eventos básicos de producto (p. ej. &ldquo;completó un día&rdquo;, &ldquo;guardó una entrada&rdquo;) para mejorar la aplicación. Sin rastreadores de terceros ni publicidad.</li>
-          <li><span className="font-semibold">Voz (opcional):</span> si usas el dictado, la grabación se envía para transcribirla y <span className="font-semibold">no se almacena</span>: guardamos únicamente el texto resultante dentro de tu diario, más los minutos consumidos para aplicar el tope mensual.</li>
+          <li><span className="font-semibold">Uso:</span> eventos básicos de producto (p. ej. &ldquo;completó un día&rdquo;, &ldquo;guardó una entrada&rdquo;) para mejorar la aplicación. La app no muestra publicidad. Sobre la medición de anuncios en el sitio web, mira la sección 6.</li>
+          <li><span className="font-semibold">Voz (opcional):</span> si usas el dictado, la grabación se envía para transcribirla y <span className="font-semibold">no se almacena</span>: guardamos únicamente el texto resultante dentro de tu diario, más los minutos consumidos para aplicar el tope mensual. Si usas la medición de voz, guardamos la transcripción y los números de cada medición (muletillas, palabras por minuto, silencios largos) para compararlas; puedes borrar cada medición cuando quieras.</li>
         </ul>
       </section>
 
@@ -33,7 +33,9 @@ export default function PrivacyPage() {
         <p>
           Exclusivamente para prestarte el servicio: mostrar tu progreso, enviarte
           tus correos y notificaciones diarias, y generar tu contenido personalizado.
-          No vendemos ni compartimos tus datos con anunciantes.
+          No vendemos tus datos. La única excepción a &ldquo;no compartir&rdquo; es la
+          medición de anuncios del sitio web, explicada en la sección 6; la app de
+          Android no envía nada a plataformas de publicidad.
         </p>
       </section>
 
@@ -53,9 +55,9 @@ export default function PrivacyPage() {
             resultado y no las usamos para entrenar modelos.
           </li>
           <li>
-            <span className="font-semibold">Dictado por voz (Deepgram).</span> Es
-            opcional y está desactivado hasta que lo autorices de forma expresa
-            dentro de la aplicación. Al autorizarlo, el audio que grabes se envía a
+            <span className="font-semibold">Dictado y medición de voz (Deepgram).</span> Son
+            opcionales y están desactivados hasta que los autorices de forma expresa
+            dentro de la aplicación. Al autorizarlos, el audio que grabes se envía a
             Deepgram únicamente para convertirlo en texto. Puedes usar el diario
             escribiendo a mano y no perderás ninguna función.
           </li>
@@ -71,7 +73,9 @@ export default function PrivacyPage() {
         <h2 className="font-bold text-base">4. Dónde viven tus datos</h2>
         <p>
           Usamos proveedores de infraestructura estándar: Supabase (base de datos y
-          autenticación), Vercel (alojamiento) y Resend (envío de correo). Cada uno
+          autenticación), Vercel (alojamiento), Resend (envío de correo) y, si te
+          suscribes desde la app de Android, Google Play y RevenueCat (cobro y estado
+          de la suscripción; nunca vemos los datos de tu tarjeta). Cada uno
           procesa solo lo necesario para su función. Tus datos de progreso y diario
           están protegidos por aislamiento por usuario (Row Level Security): ninguna
           otra cuenta puede leerlos.
@@ -92,8 +96,18 @@ export default function PrivacyPage() {
       <section className="space-y-2">
         <h2 className="font-bold text-base">6. Cookies</h2>
         <p>
-          Solo usamos las cookies estrictamente necesarias para mantener tu sesión
-          iniciada. No hay cookies de publicidad ni de seguimiento de terceros.
+          La app de Android solo usa las cookies estrictamente necesarias para
+          mantener tu sesión iniciada. No carga rastreadores de terceros.
+        </p>
+        <p>
+          El sitio web stoicom.app usa además el Pixel de TikTok para medir si
+          nuestros anuncios en TikTok funcionan: registra las visitas a la página y
+          acciones como dejar tu correo, iniciar un pago o completarlo. Cuando haces
+          una de esas acciones en la web, le enviamos a TikTok tu correo cifrado con
+          un hash (SHA-256), no en texto plano, para atribuir la conversión al
+          anuncio. TikTok trata esos datos según su propia política de privacidad.
+          Si no quieres esta medición, bloquea las cookies de terceros en tu
+          navegador o usa la app de Android, que no la tiene.
         </p>
       </section>
 
